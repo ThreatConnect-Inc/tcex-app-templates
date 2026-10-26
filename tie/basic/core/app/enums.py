@@ -32,6 +32,7 @@ from core.api.endpoint.tcvf.settings_resource import (
 )
 from core.api.endpoint.tcvf.settings_validate_resource import SettingsValidateResourceBase
 from core.api.endpoint.tcvf.supervisor_resource import SupervisorResource
+from core.api.endpoint.tcvf.support_info_resource import SupportInfoResource
 from core.api.endpoint.tcvf.support_log_search_resource import SupportLogSearchResource
 from core.api.endpoint.tcvf.task_collection import TaskCollection
 from core.api.endpoint.tcvf.task_item import TaskItem
@@ -185,6 +186,7 @@ class ROUTES(Enum):
         METRIC_TASK_RESOURCE = Route('/api/metric/task', MetricTaskResource)
         SUPPORT_LOG_SEARCH_RESOURCE = Route('/api/support/log-search', SupportLogSearchResource)
         SUPERVISOR_RESOURCE = Route('/api/support/supervisor', SupervisorResource)
+        SUPPORT_INFO_RESOURCE = Route('/api/support/info', SupportInfoResource)
         HEALTH = Route('/api/health', HealthResource)
         NOTIFICATION_COLLECTION = Route('/api/notification', NotificationCollection)
         REPORT_PDF_TRACKER_COLLECTION = Route('/api/report/pdf-tracker', ReportPDFTrackerCollection)

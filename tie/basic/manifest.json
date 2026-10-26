@@ -275,6 +275,12 @@
     "sha256": "36f1c7068d74767e7117b03d84fe78354ea7f6795a6df892d22d10ac94efa298",
     "template_path": "tie/basic/core/api/endpoint/tcvf/supervisor_resource.py"
   },
+  "core/api/endpoint/tcvf/support_info_resource.py": {
+    "last_commit": "004039e61056a5239ae28f62013ee358d8473456",
+    "managed": false,
+    "sha256": "4d22805dbc3ba140bb0083bfda0c048aadceb7694016bc2d27feffe8db97a3be",
+    "template_path": "tie/basic/core/api/endpoint/tcvf/support_info_resource.py"
+  },
   "core/api/endpoint/tcvf/support_log_search_resource.py": {
     "last_commit": "00012ec98f8a32a668d5ffc5ffa8a9f29dbad420",
     "managed": false,
@@ -462,9 +468,9 @@
     "template_path": "tie/basic/core/app/api_service_falcon_abc.py"
   },
   "core/app/enums.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "004039e61056a5239ae28f62013ee358d8473456",
     "managed": false,
-    "sha256": "d5f439bffd28a670e2283cb74d3406e6c1a972128d7b52efbbb484125940b488",
+    "sha256": "07e3fbfb58470b6f360ea7d19d54a1cd00ef5b750d75897319c8565fb2e0b01f",
     "template_path": "tie/basic/core/app/enums.py"
   },
   "core/beacon/__init__.py": {
@@ -2274,15 +2280,15 @@
     "template_path": "tie/basic/ui/src/environments/environment.ts"
   },
   "ui/src/favicon.ico": {
-    "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
+    "last_commit": "004039e61056a5239ae28f62013ee358d8473456",
     "managed": false,
-    "sha256": "ddd4af618f627c0e5738834c3a02d2c4cab00fe88fcd317cf349e29c773f1ed5",
+    "sha256": "8dd77b535776e31a877255afdc7e505bbf47df5fbcce4ecce6d2e5420afa7bf7",
     "template_path": "tie/basic/ui/src/favicon.ico"
   },
   "ui/src/favicon.png": {
-    "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
+    "last_commit": "004039e61056a5239ae28f62013ee358d8473456",
     "managed": false,
-    "sha256": "123e049e3f1b6ceea6f0a558525b19ff8cc37a9053b3994c6148c28cd7daa4b6",
+    "sha256": "88950062364bdce1102557c3d22d0c1dceff3f833080a9d287b78063596b2bc9",
     "template_path": "tie/basic/ui/src/favicon.png"
   },
   "ui/src/index.html": {

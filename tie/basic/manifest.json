@@ -468,9 +468,9 @@
     "template_path": "tie/basic/core/app/api_service_falcon_abc.py"
   },
   "core/app/enums.py": {
-    "last_commit": "004039e61056a5239ae28f62013ee358d8473456",
+    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
     "managed": false,
-    "sha256": "07e3fbfb58470b6f360ea7d19d54a1cd00ef5b750d75897319c8565fb2e0b01f",
+    "sha256": "b7375ca22c3f591acf9930761488e4646a430b0e54fd9752fe2b0311cf338242",
     "template_path": "tie/basic/core/app/enums.py"
   },
   "core/beacon/__init__.py": {
@@ -923,11 +923,11 @@
     "sha256": "1f1a0324d2c14e47048cfe5079497db8c8985599bc613bee4339a02e341d3a70",
     "template_path": "tie/basic/core/task/cal_auth.py"
   },
-  "core/task/cleaner.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+  "core/task/cleaner_abc.py": {
+    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
     "managed": false,
-    "sha256": "f48c603986dd7eeae44243f9952abc946cc29e3462945a1981262d6f975fc65d",
-    "template_path": "tie/basic/core/task/cleaner.py"
+    "sha256": "d9d4c0ef9f6673cfe9024c8f8c10f1c6bbfed3a0de1aaefc8c9e643d6e8439ee",
+    "template_path": "tie/basic/core/task/cleaner_abc.py"
   },
   "core/task/convert_egress_abc.py": {
     "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
@@ -1139,6 +1139,12 @@
     "sha256": "4cfa38d0cf8945942ab94481faa23b6071a29bec6b6bf34c2ab61192ca3068c5",
     "template_path": "tie/basic/task/backfill_missing_report.py"
   },
+  "task/cleaner.py": {
+    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
+    "managed": false,
+    "sha256": "d3b5c84e016d5500ab41156c6003d3d59f9da1beeeea673efccc1d5d8a0449e5",
+    "template_path": "tie/basic/task/cleaner.py"
+  },
   "task/egress/__init__.py": {
     "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
     "managed": false,
@@ -1200,9 +1206,9 @@
     "template_path": "tie/basic/task/ingest/upload.py"
   },
   "template.json": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
     "managed": false,
-    "sha256": "6e0e09a9445ceb7c34c295775c5d13cadd5afbf5dae0f7664d7b45250dace7db",
+    "sha256": "b01b816b8d01ec6bf4f4bb968766b1e820d1bd07c3c747922f88d92c1a56da05",
     "template_path": "tie/basic/template.json"
   },
   "tests/__init__.py": {
@@ -1414,6 +1420,12 @@
     "managed": false,
     "sha256": "7b7489926ca41d12e3ee0cb217c993a2516c32fa4e6c335ed46e25e3c0322685",
     "template_path": "tie/basic/tests/tcex_testing/tc_stager.py"
+  },
+  "tests/test_cleaner.py": {
+    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
+    "managed": false,
+    "sha256": "d5f16796eb720c002e0cc0f78f0ed16710e747b95b2930b2269443baeb8fd187",
+    "template_path": "tie/basic/tests/test_cleaner.py"
   },
   "tests/test_pipeline.py": {
     "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",

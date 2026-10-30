@@ -40,59 +40,89 @@ from core.api.endpoint.tcvf.task_status_collection import TaskStatusCollection
 from core.api.error.middleware import ErrorMiddleware
 from core.api.tcex.middleware import TcExMiddleware
 from core.api.validation.middleware import ValidationMiddleware
-from core.task.cleaner import Cleaner
+from core.task.cleaner_abc import CleanerABC
 from core.task.metric_reporter import MetricReporter
+
+
+def _is_missing(ex: ModuleNotFoundError, module: str) -> bool:
+    """Return True when `module` itself, or a package above it, is what is missing.
+
+    An optional app file falls back only when the file is not there. Any other import
+    error inside it is a real bug and is raised, not hidden behind the fallback.
+    """
+    parts = module.split('.')
+    return ex.name in {'.'.join(parts[: i + 1]) for i in range(len(parts))}
+
 
 # Unlike the others, this one falls back to a WORKING base rather than to None: an app
 # with no checks of its own still gets a validate endpoint, it just reports nothing. An
 # app that declares `validations()` has its subclass picked up here with no registration.
 try:
     from api.endpoint.settings_validate_resource import SettingsValidateResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if not _is_missing(ex, 'api.endpoint.settings_validate_resource'):
+        raise
     SettingsValidateResource = SettingsValidateResourceBase
+
+# An app only adds task/cleaner.py when it has stored models of its own to clean; without
+# one, the base cleaner is used.
+try:
+    from task.cleaner import Cleaner
+except ModuleNotFoundError as ex:
+    if not _is_missing(ex, 'task.cleaner'):
+        raise
+    Cleaner = CleanerABC
 
 try:
     from api.endpoint.adhoc_job_request_resource import AdHocRequestResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if not _is_missing(ex, 'api.endpoint.adhoc_job_request_resource'):
+        raise
     AdHocRequestResource = None
 
 try:
     from api.endpoint.download_ti_resource import DownloadTiResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if not _is_missing(ex, 'api.endpoint.download_ti_resource'):
+        raise
     DownloadTiResource = None
 
+# TCVE (egress) endpoints live in core, but import egress-only app modules (for example
+# model.pipe_error_model, records.*). In an app without those they fall back to None, so
+# any missing module is expected here. Other import errors (a name that does not exist, a
+# version mismatch) are real bugs and are raised.
 try:
     from core.api.endpoint.tcve.batch_error_collection import (
         BatchErrorCollection as TcveBatchErrorCollection,
     )
-except ImportError:
+except ModuleNotFoundError:
     TcveBatchErrorCollection = None
 
 try:
     from core.api.endpoint.tcve.config_resource import ConfigResource
-except ImportError:
+except ModuleNotFoundError:
     ConfigResource = None
 
 try:
     from core.api.endpoint.tcve.job_request_collection import JobRequestCollection
-except ImportError:
+except ModuleNotFoundError:
     JobRequestCollection = None
 
 try:
     from core.api.endpoint.tcve.task_collection import TaskCollection as TcveTaskCollection
-except ImportError:
+except ModuleNotFoundError:
     TcveTaskCollection = None
 
 try:
     from core.api.endpoint.tcve.task_status_collection import (
         TaskStatusCollection as TcveTaskStatusCollection,
     )
-except ImportError:
+except ModuleNotFoundError:
     TcveTaskStatusCollection = None
 
 try:
     from core.api.endpoint.tcve.test_config_resource import TestConfigResource
-except ImportError:
+except ModuleNotFoundError:
     TestConfigResource = None
 
 logger = logging.getLogger('tcex')

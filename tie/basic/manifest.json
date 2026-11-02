@@ -1,9 +1,27 @@
 {
+  ".claude/findings/2026-10-30-core-sdk-review.md": {
+    "last_commit": "",
+    "managed": false,
+    "sha256": "5b305408bb7b425c9662e719044a3ba61c5f51ac7ab37e51a75942779204119e",
+    "template_path": "tie/basic/.claude/findings/2026-10-30-core-sdk-review.md"
+  },
+  ".claude/findings/2026-10-30-sdk-policy-standards-gaps.md": {
+    "last_commit": "",
+    "managed": false,
+    "sha256": "4f0847cde1519a8e506a35f0c1635336b1b1e610cf95d759ab4ccb20c4d906fd",
+    "template_path": "tie/basic/.claude/findings/2026-10-30-sdk-policy-standards-gaps.md"
+  },
   ".claude/findings/audit/2026-05-21-audit.md": {
     "last_commit": "",
     "managed": false,
     "sha256": "3f35b70cb03e2fbcce987b144b3787ab43d6f5598a1ccc1f8699c3eadbcc6355",
     "template_path": "tie/basic/.claude/findings/audit/2026-05-21-audit.md"
+  },
+  ".claude/plans/2026-10-30-sdk-request-policy.md": {
+    "last_commit": "",
+    "managed": false,
+    "sha256": "c097f90a7c1b095ff9a4ef767ecd47538053c0a2e0db383429972b63adc54645",
+    "template_path": "tie/basic/.claude/plans/2026-10-30-sdk-request-policy.md"
   },
   ".gitignore": {
     "last_commit": "00012ec98f8a32a668d5ffc5ffa8a9f29dbad420",
@@ -797,6 +815,60 @@
     "sha256": "d32ec2fb18c5485e719cfd3bcbcd13fbd25d25688c3f2c75025d1ae0af79c02a",
     "template_path": "tie/basic/core/more/validation.py"
   },
+  "core/sdk/README.md": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "0811425160fe66cd42da132544e880c4a128e45c64044b894e30e6bfdd684fe5",
+    "template_path": "tie/basic/core/sdk/README.md"
+  },
+  "core/sdk/__init__.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "4eca33fc80f152672aca98dcfba163cb3d381ce884d3ce8f0ce3b43b018dd2c5",
+    "template_path": "tie/basic/core/sdk/__init__.py"
+  },
+  "core/sdk/auth.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "1ee6c28ffec95d0a38dd626a369a94fa9be9e3a4770e4fb990844c20b445dd99",
+    "template_path": "tie/basic/core/sdk/auth.py"
+  },
+  "core/sdk/config.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "e9a290b11ebafcd4b8c4c657a0a55ac6aff3ad3512fd557dfab43ded82b1885b",
+    "template_path": "tie/basic/core/sdk/config.py"
+  },
+  "core/sdk/errors.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "b2541ff9944390b04ee350fe217cba4646d444d3d99ffde5c7e84f097985b7e5",
+    "template_path": "tie/basic/core/sdk/errors.py"
+  },
+  "core/sdk/policy.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "187c783aefd4704c2641dcbce37d72273ba24544c81d692e5e11551b85eb2324",
+    "template_path": "tie/basic/core/sdk/policy.py"
+  },
+  "core/sdk/rate_limiter.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "734baad41c028a4eca46bf185d5ad77810dedb5c0b35d52389294b029e61b2db",
+    "template_path": "tie/basic/core/sdk/rate_limiter.py"
+  },
+  "core/sdk/sdk_base.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "9a7bf366da8e4144338526f4c304d37a859cda786722a1cf566a2868cf631370",
+    "template_path": "tie/basic/core/sdk/sdk_base.py"
+  },
+  "core/sdk/tie_config.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "60292bcf41cffeaabb740fcbe0968d58415c9281517f7699a153764f5b9848d7",
+    "template_path": "tie/basic/core/sdk/tie_config.py"
+  },
   "core/service/__init__.py": {
     "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
     "managed": false,
@@ -1260,9 +1332,9 @@
     "template_path": "tie/basic/tests/readme.md"
   },
   "tests/requirements.txt": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
     "managed": false,
-    "sha256": "2db67ef95c43a4bab48b666289d11d549c3f5031b29f82aa4653084dd62bf42e",
+    "sha256": "d0a396d842f0f0c24b1e84d776676e1bf5b6926a2ff9a91418c83c34c9b2e129",
     "template_path": "tie/basic/tests/requirements.txt"
   },
   "tests/tcex_testing/README.md": {
@@ -1426,6 +1498,12 @@
     "managed": false,
     "sha256": "d5f16796eb720c002e0cc0f78f0ed16710e747b95b2930b2269443baeb8fd187",
     "template_path": "tie/basic/tests/test_cleaner.py"
+  },
+  "tests/test_core_sdk_base.py": {
+    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "managed": false,
+    "sha256": "c3559b7c3e1114c5ffa57ea240b11cbf8592a1046729c695f69ddb59d848d97f",
+    "template_path": "tie/basic/tests/test_core_sdk_base.py"
   },
   "tests/test_pipeline.py": {
     "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",

@@ -18,3 +18,4 @@ fakeredis
 jmespath
 pytest
 requests
+responses

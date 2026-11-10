@@ -38,7 +38,7 @@ if os.getenv('TCEX_RUN_LOCAL', '0') == '1':
 else:
     servers = [
         {
-            'url': '/api/services/{userPath}/v1/',
+            'url': f'/api/services/{{userPath}}/{ij.model.package_version}/',
             'description': 'Production Server',
             'variables': {
                 'userPath': {

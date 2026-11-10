@@ -396,9 +396,9 @@
     "template_path": "tie/basic/core/api/model_base.py"
   },
   "core/api/spec.py": {
-    "last_commit": "00012ec98f8a32a668d5ffc5ffa8a9f29dbad420",
+    "last_commit": "2823693005be2c94414cbfe52ede122d62599251",
     "managed": false,
-    "sha256": "9f090595295340fe607aaff66613d1343b337be088efb295469646d268ba86f3",
+    "sha256": "78f4d099a5a3d86652afcffa618e672d7289b78d5f7655823d7740978722ff3a",
     "template_path": "tie/basic/core/api/spec.py"
   },
   "core/api/tcex/__init__.py": {

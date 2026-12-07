@@ -347,7 +347,15 @@ class TaskABC(ABC, Generic[T]):
                 self.process = None
 
             # run check for pause files
-            self._check_pause_file()
+            try:
+                self._check_pause_file()
+            except FileNotFoundError as ex:
+                # cwd no longer exists (e.g. the platform removed the app directory while the
+                # process was running). Nothing can run from here, so shut down and let the
+                # platform restart or flag the service instead of looping on this error forever.
+                self.log.exception('task-event=cwd-missing')
+                self.supervisor.request_shutdown(f'Working directory is missing: {ex}')
+                return
 
             # there are 3 ways an app can be paused
             # 1. pause setting set manually

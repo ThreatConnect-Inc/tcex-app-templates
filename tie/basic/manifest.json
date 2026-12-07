@@ -1038,9 +1038,9 @@
     "template_path": "tie/basic/core/task/metric_reporter_redis.py"
   },
   "core/task/task_abc.py": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "42373cee2665e9e1d2642bfb8da2c3be70a7b354",
     "managed": false,
-    "sha256": "6ba3715f45766cd7d689c55a4078c75e948ad7f942c07441825487eafda10105",
+    "sha256": "e899001b49df7c095796fdfd7283de82bab3cfd438f5701dd12637c7b1dd9741",
     "template_path": "tie/basic/core/task/task_abc.py"
   },
   "core/task/task_path_pipe_abc.py": {
@@ -1511,6 +1511,12 @@
     "sha256": "a8d1a16165f7c7e43744874e794397a32cb77e0c48a89dc9dd51c592fe489954",
     "template_path": "tie/basic/tests/test_pipeline.py"
   },
+  "tests/test_task_abc.py": {
+    "last_commit": "42373cee2665e9e1d2642bfb8da2c3be70a7b354",
+    "managed": false,
+    "sha256": "dc2e5a5a745db6cb799b7f4566e0d3d5c2b59a27678d06b65aa1e8099ae1586a",
+    "template_path": "tie/basic/tests/test_task_abc.py"
+  },
   "ui/.angular/cache/18.1.4/tmp/.tsbuildinfo": {
     "last_commit": "",
     "managed": false,
@@ -1662,9 +1668,9 @@
     "template_path": "tie/basic/ui/src/app/components/formatted-field/formatted-field.component.ts"
   },
   "ui/src/app/components/generated-form/generated-form.component.html": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "42373cee2665e9e1d2642bfb8da2c3be70a7b354",
     "managed": false,
-    "sha256": "19fbdbc18e5446b4641770ada88c94d5962e9cfd39ee55730bf56b2f690ec129",
+    "sha256": "fa117af2c3490ff6793af6dabbac8bf5ccb5feba386320b43fe9e6c55d2a3cf1",
     "template_path": "tie/basic/ui/src/app/components/generated-form/generated-form.component.html"
   },
   "ui/src/app/components/generated-form/generated-form.component.scss": {

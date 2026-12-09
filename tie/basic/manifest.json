@@ -920,7 +920,7 @@
   "core/task/cleaner.py": {
     "last_commit": "fc889e683ee825607bdd430592ecb8839a10c9e7",
     "managed": false,
-    "sha256": "f48c603986dd7eeae44243f9952abc946cc29e3462945a1981262d6f975fc65d",
+    "sha256": "b548de2b3f8781176bac314f33b457ea9d9b71290ef42d98f92d34bb2409f1cd",
     "template_path": "tie/basic/core/task/cleaner.py"
   },
   "core/task/convert_egress_abc.py": {

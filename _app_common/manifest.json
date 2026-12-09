@@ -6,13 +6,13 @@
     "template_path": "_app_common/.coveragerc"
   },
   ".gitignore": {
-    "last_commit": "8d6e5e957c8535b7ce2269f9b4e6dec30f7af5b1",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": true,
-    "sha256": "87cef9c311474dbc9ed4dda3819e936c27a8e67cc131219dcfad7c750c3fabca",
+    "sha256": "7f24a66a0484632abc3a576cfc481962732d99eefe9d4b7fab4eace9f0894d72",
     "template_path": "_app_common/.gitignore"
   },
   ".pre-commit-config.yaml": {
-    "last_commit": "3cfcfe719448b992410a0521cd975f0904448a34",
+    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
     "managed": true,
     "sha256": "e0c39fda33238a68bc09531e8ecd6efc797a4af82fb5945881676919d4badcf5",
     "template_path": "_app_common/.pre-commit-config.yaml"
@@ -24,7 +24,7 @@
     "template_path": "_app_common/README.md"
   },
   "pyproject.toml": {
-    "last_commit": "3cfcfe719448b992410a0521cd975f0904448a34",
+    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
     "managed": true,
     "sha256": "ed80da808ce01236d8d1ec35e56e76dfaa5fd096c6819fffeefdabbc888d6f66",
     "template_path": "_app_common/pyproject.toml"

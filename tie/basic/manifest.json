@@ -954,9 +954,9 @@
     "template_path": "tie/basic/core/supervisor/config.py"
   },
   "core/supervisor/supervisor.py": {
-    "last_commit": "00c60d6f717a7752aee019ebf692059e88d92fd5",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": false,
-    "sha256": "6f6acdc8997bd6f1973167d49c4a82e66dfd795bd1da67f426cda7007de7f70d",
+    "sha256": "c2c19e2d1fa559cda55c3847d2702af149cb1f633dfe09af62ca25e745a843bb",
     "template_path": "tie/basic/core/supervisor/supervisor.py"
   },
   "core/task/__init__.py": {
@@ -996,15 +996,15 @@
     "template_path": "tie/basic/core/task/doc_analysis_abc.py"
   },
   "core/task/download_abc.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": false,
-    "sha256": "2db35e3b3f1ab90e19b19aa48e8c9bb46be87e4fcf6eb50112e2820bf0c6d282",
+    "sha256": "da5945ca343a34be3529e2635eddbebcb57b09f807340747300d82f1b1dc3c8b",
     "template_path": "tie/basic/core/task/download_abc.py"
   },
   "core/task/download_egress_abc.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": false,
-    "sha256": "6b67d878230d162690513b617faa5fa534ac109699b656770041a126ada2f2e5",
+    "sha256": "51052e64658ffcce14a8c7b2708c159a004ae06b87a0d38f83cb4e0cbecb62da",
     "template_path": "tie/basic/core/task/download_egress_abc.py"
   },
   "core/task/metric_reporter.py": {
@@ -1026,9 +1026,9 @@
     "template_path": "tie/basic/core/task/task_abc.py"
   },
   "core/task/task_path_pipe_abc.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": false,
-    "sha256": "6eaa392d1ec5f7ed809b947d095322adc197fce25b0625038a3d88aaae654fbf",
+    "sha256": "50b3dcd39bb2d92370b657c39e48cc25e41532918abe99724acf25ce1a6b3408",
     "template_path": "tie/basic/core/task/task_path_pipe_abc.py"
   },
   "core/task/task_path_pipe_injectables.py": {
@@ -1038,9 +1038,9 @@
     "template_path": "tie/basic/core/task/task_path_pipe_injectables.py"
   },
   "core/task/tasks.py": {
-    "last_commit": "00c60d6f717a7752aee019ebf692059e88d92fd5",
+    "last_commit": "32453ab55362851f90ee69c5376227fef6c119fd",
     "managed": false,
-    "sha256": "9981926196ddba38bc7f7f1a4c03076315545e962f69cbb6428a99299243c9a6",
+    "sha256": "4a92a59de64f4c85b7939acef88342a9ca3b666bb17d0f7100b3a1ff6362448d",
     "template_path": "tie/basic/core/task/tasks.py"
   },
   "core/task/upload_abc.py": {

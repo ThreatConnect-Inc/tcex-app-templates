@@ -36,7 +36,7 @@ export class AppComponent implements OnInit {
     logoImage: string = 'assets/images/TCLogo_LightTheme.svg';
     appTheme: 'light' | 'dark' = 'light';
     showThemeToggle: boolean = true; // for dev purposes only
-    private brand: string = 'threatconnect';
+    private brand: string = 'dataminr';
     logoReady: boolean = false;
 
     private static readonly BRAND_LOGOS: Record<string, { light: string; dark: string }> = {
@@ -45,8 +45,8 @@ export class AppComponent implements OnInit {
             dark: 'assets/images/TCLogo_DarkTheme.svg',
         },
         dataminr: {
-            light: 'assets/images/dataminr-logo-black.png',
-            dark: 'assets/images/dataminr-logo-white.png',
+            light: 'assets/images/dataminr-logo.svg',
+            dark: 'assets/images/dataminr-logo-dark.svg',
         },
     };
 
@@ -138,7 +138,7 @@ export class AppComponent implements OnInit {
     }
 
     private updateLogo(): void {
-        const logos = AppComponent.BRAND_LOGOS[this.brand] ?? AppComponent.BRAND_LOGOS['threatconnect'];
+        const logos = AppComponent.BRAND_LOGOS[this.brand] ?? AppComponent.BRAND_LOGOS['dataminr'];
         this.logoImage = this.appTheme === 'dark' ? logos.dark : logos.light;
         this.logoReady = true;
     }

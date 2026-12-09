@@ -23,7 +23,7 @@
 // Reads as a divider for the fields beneath it rather than floating text. Margins are
 // explicit because a bare `h4` carries browser defaults that fight the description.
 .settings-form__title {
-    border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+    border-bottom: 1px solid var(--tcl-border02);
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -50,11 +50,11 @@
 }
 
 .settings-check--failed {
-    color: var(--tcl-error, #d42534);
+    color: var(--tcl-error);
 }
 
 .settings-check--warning {
-    color: var(--tcl-warning, #b26a00);
+    color: var(--tcl-warning);
 }
 
 // The gated view: the read-only Connection section, then this. No fixed height — it has to

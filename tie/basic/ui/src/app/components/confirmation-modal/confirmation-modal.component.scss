@@ -32,7 +32,7 @@
     p {
         margin: 0;
         line-height: 1.5;
-        color: var(--tcl-textPrimary);
+        color: var(--tcl-textBody);
     }
 }
 
@@ -43,7 +43,7 @@
     gap: 0.75rem;
     padding-top: 1rem;
     padding-bottom: 1.25rem;
-    border-top: 1px solid var(--tcl-borderColor, #e5e7eb);
+    border-top: 1px solid var(--tcl-border01);
 
     tcl-button {
         min-width: 80px;

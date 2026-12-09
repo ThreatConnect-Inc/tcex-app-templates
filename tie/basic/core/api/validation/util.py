@@ -78,7 +78,7 @@ def format_validation_errors(
     errors = json.loads(ex.json())
     for e in errors:
         e['field'] = e.pop('loc')  # rename loc to field for clarity
-        e.pop('url')  # remove url from error response
+        e.pop('url', None)  # remove url from error response
 
     return error(
         description=errors,

@@ -3,6 +3,7 @@
 import logging
 import random
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from core.supervisor.config import SupervisorConfigModel
@@ -58,6 +59,7 @@ class Supervisor:
         # Shutdown state (checked by watchdog for graceful shutdown)
         self._shutdown_requested = False
         self._shutdown_reason: str | None = None
+        self._shutdown_send_notification = True
 
         # Load or create config (for backoff settings)
         self._config = self._load_or_create_config()
@@ -100,6 +102,15 @@ class Supervisor:
         Note: Pipelines in upload stage are skipped - upload manages its own retry lifecycle.
         See UPLOAD_RETRY_REDESIGN_PLAN.md for rationale.
         """
+        # Path.cwd() raises when the platform removed the app dir under the running process.
+        # Nothing can run from there, so shut down instead of failing every tick forever.
+        try:
+            Path.cwd()
+        except FileNotFoundError as ex:
+            self.log.exception('supervisor-event=cwd-missing')
+            self.request_shutdown(f'Working directory is missing: {ex}', send_notification=False)
+            return
+
         threshold = self.settings.app_settings.failure_threshold
         now = datetime.now(UTC)
 
@@ -304,14 +315,21 @@ class Supervisor:
         """Get the reason for shutdown request."""
         return self._shutdown_reason
 
-    def request_shutdown(self, reason: str) -> None:
+    @property
+    def shutdown_send_notification(self) -> bool:
+        """Whether the shutdown notification is sent (True) or only recorded (False)."""
+        return self._shutdown_send_notification
+
+    def request_shutdown(self, reason: str, send_notification: bool = True) -> None:
         """Request graceful shutdown. Watchdog will handle actual exit.
 
         Args:
             reason: Human-readable reason for shutdown.
+            send_notification: False records the shutdown notification without sending it.
         """
         self._shutdown_requested = True
         self._shutdown_reason = reason
+        self._shutdown_send_notification = send_notification
         self.log.error(f'supervisor-event=shutdown-requested, reason={reason}')
 
     def trigger_probation_failure(self, pipeline: str, request_id: str) -> None:

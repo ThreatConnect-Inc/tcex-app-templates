@@ -105,7 +105,7 @@ except ModuleNotFoundError:
 
 try:
     from core.api.endpoint.tcve.tc_info_resource import TcInfoResource
-except ImportError:
+except ModuleNotFoundError:
     TcInfoResource = None
 
 

@@ -144,13 +144,13 @@
     "template_path": "tie/basic/core/api/endpoint/tcve/batch_error_collection.py"
   },
   "core/api/endpoint/tcve/config_resource.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "64e2442dc018da99f0b49664a353dc12010aa5eb1ae11416172a87d45adeb115",
     "template_path": "tie/basic/core/api/endpoint/tcve/config_resource.py"
   },
   "core/api/endpoint/tcve/job_request_collection.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "71d2cfa2aba2308e25ad112bfa00fe85de3f46cb6612ed49306fc755edf2e80e",
     "template_path": "tie/basic/core/api/endpoint/tcve/job_request_collection.py"
@@ -168,13 +168,13 @@
     "template_path": "tie/basic/core/api/endpoint/tcve/task_status_collection.py"
   },
   "core/api/endpoint/tcve/tc_info_resource.py": {
-    "last_commit": "",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "b6f0b03e988265d29a5601cf090c9bd3efc7d279a68809632816d7a0fe940f75",
     "template_path": "tie/basic/core/api/endpoint/tcve/tc_info_resource.py"
   },
   "core/api/endpoint/tcve/test_config_resource.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "0157abac0e13e878baba9083a4225d25930c8c6a42c990dd6e62e961279df533",
     "template_path": "tie/basic/core/api/endpoint/tcve/test_config_resource.py"
@@ -420,7 +420,7 @@
     "template_path": "tie/basic/core/api/tcex/middleware.py"
   },
   "core/api/ui_config_builder_abc.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "a9b9ad256ec8033e8324cf879486c05d96cf6eb2bdf17a38434ea9a6456cfe4a",
     "template_path": "tie/basic/core/api/ui_config_builder_abc.py"
@@ -492,9 +492,9 @@
     "template_path": "tie/basic/core/app/api_service_falcon_abc.py"
   },
   "core/app/enums.py": {
-    "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
-    "sha256": "0695cb25431690b65cb6aced6f5cfd06b01536d7b2017de406209714d3543e6c",
+    "sha256": "485d48160c665aa46e13fff8912ac115a19e48c736dd211a32cd97e837b6b822",
     "template_path": "tie/basic/core/app/enums.py"
   },
   "core/beacon/__init__.py": {
@@ -678,13 +678,13 @@
     "template_path": "tie/basic/core/model/settings_revision_model.py"
   },
   "core/model/tcve/__init__.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "11aa672bc7ff16f785a60256b7fe43b15bdd0d8286998cfddbefd1250b4b5899",
     "template_path": "tie/basic/core/model/tcve/__init__.py"
   },
   "core/model/tcve/tql_config_model.py": {
-    "last_commit": "",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "eadcdf37a25b9d54f81f3f6729e5dd7aca30e7a951bdc60738820066fea2b78a",
     "template_path": "tie/basic/core/model/tcve/tql_config_model.py"
@@ -822,7 +822,7 @@
     "template_path": "tie/basic/core/more/transform/markdown_builder.py"
   },
   "core/more/transform/transform_abc.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "002e34e6070d454c9b5f1ba6592d0c8728482ca5655c71e9be1038924a562a59",
     "template_path": "tie/basic/core/more/transform/transform_abc.py"
@@ -832,60 +832,6 @@
     "managed": false,
     "sha256": "d32ec2fb18c5485e719cfd3bcbcd13fbd25d25688c3f2c75025d1ae0af79c02a",
     "template_path": "tie/basic/core/more/validation.py"
-  },
-  "core/sdk/README.md": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "0811425160fe66cd42da132544e880c4a128e45c64044b894e30e6bfdd684fe5",
-    "template_path": "tie/basic/core/sdk/README.md"
-  },
-  "core/sdk/__init__.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "4eca33fc80f152672aca98dcfba163cb3d381ce884d3ce8f0ce3b43b018dd2c5",
-    "template_path": "tie/basic/core/sdk/__init__.py"
-  },
-  "core/sdk/auth.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "1ee6c28ffec95d0a38dd626a369a94fa9be9e3a4770e4fb990844c20b445dd99",
-    "template_path": "tie/basic/core/sdk/auth.py"
-  },
-  "core/sdk/config.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "e9a290b11ebafcd4b8c4c657a0a55ac6aff3ad3512fd557dfab43ded82b1885b",
-    "template_path": "tie/basic/core/sdk/config.py"
-  },
-  "core/sdk/errors.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "b2541ff9944390b04ee350fe217cba4646d444d3d99ffde5c7e84f097985b7e5",
-    "template_path": "tie/basic/core/sdk/errors.py"
-  },
-  "core/sdk/policy.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "187c783aefd4704c2641dcbce37d72273ba24544c81d692e5e11551b85eb2324",
-    "template_path": "tie/basic/core/sdk/policy.py"
-  },
-  "core/sdk/rate_limiter.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "734baad41c028a4eca46bf185d5ad77810dedb5c0b35d52389294b029e61b2db",
-    "template_path": "tie/basic/core/sdk/rate_limiter.py"
-  },
-  "core/sdk/sdk_base.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "9a7bf366da8e4144338526f4c304d37a859cda786722a1cf566a2868cf631370",
-    "template_path": "tie/basic/core/sdk/sdk_base.py"
-  },
-  "core/sdk/tie_config.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "60292bcf41cffeaabb740fcbe0968d58415c9281517f7699a153764f5b9848d7",
-    "template_path": "tie/basic/core/sdk/tie_config.py"
   },
   "core/service/__init__.py": {
     "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
@@ -972,19 +918,19 @@
     "template_path": "tie/basic/core/service/startup_state_service.py"
   },
   "core/service/tcve/__init__.py": {
-    "last_commit": "",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "3a6ba8d65dccb79ee06533f40cbb55277e784c96e9fd8efe2fa21e9b1ea0a73e",
     "template_path": "tie/basic/core/service/tcve/__init__.py"
   },
   "core/service/tcve/preview_tql_config.py": {
-    "last_commit": "",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "de1f9f91db7dd5c75432c5247abea325c845e213ed15bb9194bcec7cb730a174",
     "template_path": "tie/basic/core/service/tcve/preview_tql_config.py"
   },
   "core/service/tcve/tql_iterator_service.py": {
-    "last_commit": "",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "7958a6cfb9d0187dab0215c7bd8349ba434228ee97f1654c090b9debb2acea6a",
     "template_path": "tie/basic/core/service/tcve/tql_iterator_service.py"
@@ -1020,7 +966,7 @@
     "template_path": "tie/basic/core/task/__init__.py"
   },
   "core/task/backfill_missing_report_abc.py": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "66ed0c122cd4bea4dc2eaa85825ae998b4c9a59004db70db886caa8486758650",
     "template_path": "tie/basic/core/task/backfill_missing_report_abc.py"
@@ -1034,7 +980,7 @@
   "core/task/cleaner_abc.py": {
     "last_commit": "a15837dd512f384a7cb9d59adaa838fb569ba0ea",
     "managed": false,
-    "sha256": "e94b26c817325a548d2714db474c713dc2dee43cd26f55539f4259f262e7c52b",
+    "sha256": "84749ba02a2662793ed5f160237b7e608bf6c3ffc412c6acb02fb93db8e4d1fc",
     "template_path": "tie/basic/core/task/cleaner_abc.py"
   },
   "core/task/convert_egress_abc.py": {
@@ -1056,7 +1002,7 @@
     "template_path": "tie/basic/core/task/download_abc.py"
   },
   "core/task/download_egress_abc.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "6b67d878230d162690513b617faa5fa534ac109699b656770041a126ada2f2e5",
     "template_path": "tie/basic/core/task/download_egress_abc.py"
@@ -1260,13 +1206,13 @@
     "template_path": "tie/basic/task/egress/__init__.py"
   },
   "task/egress/convert.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "8d06acffe936fe7c89f7eb94b9ad8e412d297a4b19550b3d72700259638af6ee",
     "template_path": "tie/basic/task/egress/convert.py"
   },
   "task/egress/download.py": {
-    "last_commit": "1a0d0b9d2b9dd618a5e529fe4dc323ab703c43ec",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "b06c14786799e936c81ec284d87f581a541dc239d29c3cb4e2427d28668c3cac",
     "template_path": "tie/basic/task/egress/download.py"
@@ -1290,13 +1236,13 @@
     "template_path": "tie/basic/task/ingest/__init__.py"
   },
   "task/ingest/convert.py": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "82a367ce4d39852a61e0e392ed6432fcf3b29dcfbe71d49f7b47cdd7ee1ca913",
     "template_path": "tie/basic/task/ingest/convert.py"
   },
   "task/ingest/download.py": {
-    "last_commit": "a4244225ffb6299b0651213027ac673ed86b6782",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "d2f68da48a445ed6c307381069b42717a258092522290b729bbc5581a541eb44",
     "template_path": "tie/basic/task/ingest/download.py"
@@ -1368,9 +1314,9 @@
     "template_path": "tie/basic/tests/readme.md"
   },
   "tests/requirements.txt": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
+    "last_commit": "cfba4a4f760bbd18b20c72018b00297cdf9ba2fc",
     "managed": false,
-    "sha256": "d0a396d842f0f0c24b1e84d776676e1bf5b6926a2ff9a91418c83c34c9b2e129",
+    "sha256": "2db67ef95c43a4bab48b666289d11d549c3f5031b29f82aa4653084dd62bf42e",
     "template_path": "tie/basic/tests/requirements.txt"
   },
   "tests/tcex_testing/README.md": {
@@ -1535,12 +1481,6 @@
     "sha256": "d5f16796eb720c002e0cc0f78f0ed16710e747b95b2930b2269443baeb8fd187",
     "template_path": "tie/basic/tests/test_cleaner.py"
   },
-  "tests/test_core_sdk_base.py": {
-    "last_commit": "4c096ace89521a862b59f6ba831f718da19970c5",
-    "managed": false,
-    "sha256": "c3559b7c3e1114c5ffa57ea240b11cbf8592a1046729c695f69ddb59d848d97f",
-    "template_path": "tie/basic/tests/test_core_sdk_base.py"
-  },
   "tests/test_pipeline.py": {
     "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
     "managed": false,
@@ -1620,13 +1560,13 @@
     "template_path": "tie/basic/ui/src/app/app-routing.module.ts"
   },
   "ui/src/app/app.component.html": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "42c35b17e1ae935ad5a0886e33967c651f6b2bd5004bcfb2303506a72cf0b050",
     "template_path": "tie/basic/ui/src/app/app.component.html"
   },
   "ui/src/app/app.component.scss": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "0bd718d67eb0e93befa402b6f95c4bcdf13ca72d009b166488ce079468a0df00",
     "template_path": "tie/basic/ui/src/app/app.component.scss"
@@ -1644,7 +1584,7 @@
     "template_path": "tie/basic/ui/src/app/app.component.ts"
   },
   "ui/src/app/app.module.ts": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "aeabe5f2d75c71592d606f0b7ce383c8408299f736600d91a4785f12235b655e",
     "template_path": "tie/basic/ui/src/app/app.module.ts"
@@ -1716,7 +1656,7 @@
     "template_path": "tie/basic/ui/src/app/components/generated-form/generated-form.component.scss"
   },
   "ui/src/app/components/generated-form/generated-form.component.ts": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "5fee8258ddc0155a9a5a17615881fe70dc447bb4d876ebc05260f2ed496e67a0",
     "template_path": "tie/basic/ui/src/app/components/generated-form/generated-form.component.ts"
@@ -1800,7 +1740,7 @@
     "template_path": "tie/basic/ui/src/app/error-handler/global-error-handler.ts"
   },
   "ui/src/app/guard/onboarding.guard.ts": {
-    "last_commit": "7c557f326a0d7a7f995697c96616281a0a636050",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "bd429f8233278d5d3ce581df535b9f9333f758e618a2f3ddfbf57efb479c06c3",
     "template_path": "tie/basic/ui/src/app/guard/onboarding.guard.ts"
@@ -1896,7 +1836,7 @@
     "template_path": "tie/basic/ui/src/app/pages/configure/configure.component.scss"
   },
   "ui/src/app/pages/configure/configure.component.ts": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "275fc00283993513481c7bdf1a83a99604427a252a2cac947880b88794b52795",
     "template_path": "tie/basic/ui/src/app/pages/configure/configure.component.ts"
@@ -2010,7 +1950,7 @@
     "template_path": "tie/basic/ui/src/app/pages/notifications/notifications.component.ts"
   },
   "ui/src/app/pages/onboarding/onboarding.component.html": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "5af82998e0d28b45095fd9bb99231aedf56ce5c5db71ea0a0de47fc8a2aa6e68",
     "template_path": "tie/basic/ui/src/app/pages/onboarding/onboarding.component.html"
@@ -2070,7 +2010,7 @@
     "template_path": "tie/basic/ui/src/app/pages/report-pdf-tracker/report-pdf-tracker.component.ts"
   },
   "ui/src/app/pages/settings/settings.component.html": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "0e7c32d3c24997189b08b981e6bff1dd7261b1e575dbc486b0737c732a5a8ec6",
     "template_path": "tie/basic/ui/src/app/pages/settings/settings.component.html"
@@ -2082,7 +2022,7 @@
     "template_path": "tie/basic/ui/src/app/pages/settings/settings.component.scss"
   },
   "ui/src/app/pages/settings/settings.component.ts": {
-    "last_commit": "9834fd118a5a52be789340e4db9f630bf11a1196",
+    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
     "managed": false,
     "sha256": "dbbc1d7d760ad9f6136c98f853e5856f6ba34fbd784f7829e3d807b8eb740224",
     "template_path": "tie/basic/ui/src/app/pages/settings/settings.component.ts"
@@ -2196,7 +2136,7 @@
     "template_path": "tie/basic/ui/src/app/service/batch-errors-service/batch-error.service.ts"
   },
   "ui/src/app/service/config-service/config.service.ts": {
-    "last_commit": "899e3a3e422b8a8dd54234d1f5c0bd532cd4b2ba",
+    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
     "managed": false,
     "sha256": "95ff28548a0b5c6d158f4b8e0e6581d849a13e1febbd508361ae0c7a19d7c2c3",
     "template_path": "tie/basic/ui/src/app/service/config-service/config.service.ts"

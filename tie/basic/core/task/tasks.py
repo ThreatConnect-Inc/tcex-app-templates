@@ -194,10 +194,7 @@ class Tasks:
             task.process.join(10)
 
     def kill_all(self):
-        """Kill all multi-process.
-
-        No grace period: interrupted jobs are reset by _remove_pending_jobs on the next start.
-        """
+        """Kill all multi-process."""
         for task in self.all():
             self.kill(task)
 

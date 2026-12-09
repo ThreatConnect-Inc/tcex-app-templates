@@ -106,7 +106,7 @@ class Supervisor:
         # Nothing can run from there, so shut down instead of failing every tick forever.
         try:
             Path.cwd()
-        except FileNotFoundError as ex:
+        except OSError as ex:
             self.log.exception('supervisor-event=cwd-missing')
             self.request_shutdown(f'Working directory is missing: {ex}', send_notification=False)
             return

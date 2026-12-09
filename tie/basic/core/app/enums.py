@@ -50,8 +50,15 @@ def _is_missing(ex: ModuleNotFoundError, module: str) -> bool:
     An optional app file falls back only when the file is not there. Any other import
     error inside it is a real bug and is raised, not hidden behind the fallback.
     """
-    parts = module.split('.')
-    return ex.name in {'.'.join(parts[: i + 1]) for i in range(len(parts))}
+    candidates = []
+    prefix = ''
+    for part in module.split('.'):
+        if prefix == '':
+            prefix = part
+        else:
+            prefix = f'{prefix}.{part}'
+        candidates.append(prefix)
+    return ex.name in candidates
 
 
 # Unlike the others, this one falls back to a WORKING base rather than to None: an app
@@ -60,7 +67,7 @@ def _is_missing(ex: ModuleNotFoundError, module: str) -> bool:
 try:
     from api.endpoint.settings_validate_resource import SettingsValidateResource
 except ModuleNotFoundError as ex:
-    if not _is_missing(ex, 'api.endpoint.settings_validate_resource'):
+    if _is_missing(ex, 'api.endpoint.settings_validate_resource') is False:
         raise
     SettingsValidateResource = SettingsValidateResourceBase
 
@@ -69,21 +76,21 @@ except ModuleNotFoundError as ex:
 try:
     from task.cleaner import Cleaner
 except ModuleNotFoundError as ex:
-    if not _is_missing(ex, 'task.cleaner'):
+    if _is_missing(ex, 'task.cleaner') is False:
         raise
     Cleaner = CleanerABC
 
 try:
     from api.endpoint.adhoc_job_request_resource import AdHocRequestResource
 except ModuleNotFoundError as ex:
-    if not _is_missing(ex, 'api.endpoint.adhoc_job_request_resource'):
+    if _is_missing(ex, 'api.endpoint.adhoc_job_request_resource') is False:
         raise
     AdHocRequestResource = None
 
 try:
     from api.endpoint.download_ti_resource import DownloadTiResource
 except ModuleNotFoundError as ex:
-    if not _is_missing(ex, 'api.endpoint.download_ti_resource'):
+    if _is_missing(ex, 'api.endpoint.download_ti_resource') is False:
         raise
     DownloadTiResource = None
 
@@ -105,9 +112,10 @@ except ModuleNotFoundError:
 
 try:
     from core.api.endpoint.tcve.tc_info_resource import TcInfoResource
-except ModuleNotFoundError:
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'core.api.endpoint.tcve.tc_info_resource') is False:
+        raise
     TcInfoResource = None
-
 
 try:
     from core.api.endpoint.tcve.job_request_collection import JobRequestCollection

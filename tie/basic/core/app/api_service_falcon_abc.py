@@ -4,7 +4,7 @@ import logging
 from abc import ABC, abstractmethod
 from enum import Enum
 from functools import cached_property
-from time import sleep, time
+from time import sleep
 from typing import cast
 
 import schedule
@@ -319,13 +319,8 @@ class ApiServiceFalconABC(ApiServiceAppABC, ABC):
         while self.tcex.app.service.message_broker.shutdown is False:
             schedule.run_pending()
             sleep(1)
-        delay_time = 30
-        deadline = time() + delay_time
 
-        self.log.debug(f'action=loop-forever, shutdown=True, max_delay_time={delay_time}')
-        while self.tasks_obj.alive() and time() < deadline:
-            sleep(1)
-
+        self.log.debug('action=loop-forever, shutdown=True')
         self.tasks_obj.kill_all()
         self.tcex.exit.exit(ExitCode.SUCCESS, 'App has been successfully Stopped')
 

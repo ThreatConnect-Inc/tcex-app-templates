@@ -468,9 +468,9 @@
     "template_path": "tie/basic/core/app/api_service_falcon_abc.py"
   },
   "core/app/enums.py": {
-    "last_commit": "acac3d880e6b12c60a2142a8a6d246a41279d91a",
+    "last_commit": "c50f4eaa2d5f13c231155c9ed24459e755da583a",
     "managed": false,
-    "sha256": "0695cb25431690b65cb6aced6f5cfd06b01536d7b2017de406209714d3543e6c",
+    "sha256": "b77bfdece5f9242d6b7619c671faae6b1c494e3ee9da2b7c64bdeac728c94090",
     "template_path": "tie/basic/core/app/enums.py"
   },
   "core/beacon/__init__.py": {
@@ -905,6 +905,12 @@
     "sha256": "de1f9f91db7dd5c75432c5247abea325c845e213ed15bb9194bcec7cb730a174",
     "template_path": "tie/basic/core/service/tcve/preview_tql_config.py"
   },
+  "core/service/tcve/tql_builder.py": {
+    "last_commit": "c50f4eaa2d5f13c231155c9ed24459e755da583a",
+    "managed": false,
+    "sha256": "2abb4b66db88a2d1f7544d4f202be79913877a228e6803230089cfb64625c61f",
+    "template_path": "tie/basic/core/service/tcve/tql_builder.py"
+  },
   "core/service/tcve/tql_iterator_service.py": {
     "last_commit": "acac3d880e6b12c60a2142a8a6d246a41279d91a",
     "managed": false,
@@ -978,9 +984,9 @@
     "template_path": "tie/basic/core/task/download_abc.py"
   },
   "core/task/download_egress_abc.py": {
-    "last_commit": "acac3d880e6b12c60a2142a8a6d246a41279d91a",
+    "last_commit": "c50f4eaa2d5f13c231155c9ed24459e755da583a",
     "managed": false,
-    "sha256": "51052e64658ffcce14a8c7b2708c159a004ae06b87a0d38f83cb4e0cbecb62da",
+    "sha256": "7c7c465a98bae0f5176999a0c70553ab5a2c14c00e3afa4196adf6ed722690d6",
     "template_path": "tie/basic/core/task/download_egress_abc.py"
   },
   "core/task/metric_reporter.py": {

@@ -1,5 +1,5 @@
 export interface MonacoEditorOptions {
-    theme: 'vs-dark' | 'vs-light';
+    theme: 'dm-dark' | 'dm-light';
     language: 'json' | 'sql';
     readOnly: boolean;
     automaticLayout?: boolean; // needed if you want to resize the editor

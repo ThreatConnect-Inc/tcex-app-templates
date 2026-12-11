@@ -32,6 +32,7 @@ from core.api.endpoint.tcvf.settings_resource import (
 )
 from core.api.endpoint.tcvf.settings_validate_resource import SettingsValidateResourceBase
 from core.api.endpoint.tcvf.supervisor_resource import SupervisorResource
+from core.api.endpoint.tcvf.support_info_resource import SupportInfoResource
 from core.api.endpoint.tcvf.support_log_search_resource import SupportLogSearchResource
 from core.api.endpoint.tcvf.task_collection import TaskCollection
 from core.api.endpoint.tcvf.task_item import TaskItem
@@ -39,59 +40,103 @@ from core.api.endpoint.tcvf.task_status_collection import TaskStatusCollection
 from core.api.error.middleware import ErrorMiddleware
 from core.api.tcex.middleware import TcExMiddleware
 from core.api.validation.middleware import ValidationMiddleware
-from core.task.cleaner import Cleaner
+from core.task.cleaner_abc import CleanerABC
 from core.task.metric_reporter import MetricReporter
+
+
+def _is_missing(ex: ModuleNotFoundError, module: str) -> bool:
+    """Return True when `module` itself, or a package above it, is what is missing.
+
+    An optional app file falls back only when the file is not there. Any other import
+    error inside it is a real bug and is raised, not hidden behind the fallback.
+    """
+    candidates = []
+    prefix = ''
+    for part in module.split('.'):
+        if prefix == '':
+            prefix = part
+        else:
+            prefix = f'{prefix}.{part}'
+        candidates.append(prefix)
+    return ex.name in candidates
+
 
 # Unlike the others, this one falls back to a WORKING base rather than to None: an app
 # with no checks of its own still gets a validate endpoint, it just reports nothing. An
 # app that declares `validations()` has its subclass picked up here with no registration.
 try:
     from api.endpoint.settings_validate_resource import SettingsValidateResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'api.endpoint.settings_validate_resource') is False:
+        raise
     SettingsValidateResource = SettingsValidateResourceBase
+
+# An app only adds task/cleaner.py when it has stored models of its own to clean; without
+# one, the base cleaner is used.
+try:
+    from task.cleaner import Cleaner
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'task.cleaner') is False:
+        raise
+    Cleaner = CleanerABC
 
 try:
     from api.endpoint.adhoc_job_request_resource import AdHocRequestResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'api.endpoint.adhoc_job_request_resource') is False:
+        raise
     AdHocRequestResource = None
 
 try:
     from api.endpoint.download_ti_resource import DownloadTiResource
-except ImportError:
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'api.endpoint.download_ti_resource') is False:
+        raise
     DownloadTiResource = None
 
+# TCVE (egress) endpoints live in core, but import egress-only app modules (for example
+# model.pipe_error_model, records.*). In an app without those they fall back to None, so
+# any missing module is expected here. Other import errors (a name that does not exist, a
+# version mismatch) are real bugs and are raised.
 try:
     from core.api.endpoint.tcve.batch_error_collection import (
         BatchErrorCollection as TcveBatchErrorCollection,
     )
-except ImportError:
+except ModuleNotFoundError:
     TcveBatchErrorCollection = None
 
 try:
     from core.api.endpoint.tcve.config_resource import ConfigResource
-except ImportError:
+except ModuleNotFoundError:
     ConfigResource = None
 
 try:
+    from core.api.endpoint.tcve.tc_info_resource import TcInfoResource
+except ModuleNotFoundError as ex:
+    if _is_missing(ex, 'core.api.endpoint.tcve.tc_info_resource') is False:
+        raise
+    TcInfoResource = None
+
+try:
     from core.api.endpoint.tcve.job_request_collection import JobRequestCollection
-except ImportError:
+except ModuleNotFoundError:
     JobRequestCollection = None
 
 try:
     from core.api.endpoint.tcve.task_collection import TaskCollection as TcveTaskCollection
-except ImportError:
+except ModuleNotFoundError:
     TcveTaskCollection = None
 
 try:
     from core.api.endpoint.tcve.task_status_collection import (
         TaskStatusCollection as TcveTaskStatusCollection,
     )
-except ImportError:
+except ModuleNotFoundError:
     TcveTaskStatusCollection = None
 
 try:
     from core.api.endpoint.tcve.test_config_resource import TestConfigResource
-except ImportError:
+except ModuleNotFoundError:
     TestConfigResource = None
 
 logger = logging.getLogger('tcex')
@@ -185,6 +230,7 @@ class ROUTES(Enum):
         METRIC_TASK_RESOURCE = Route('/api/metric/task', MetricTaskResource)
         SUPPORT_LOG_SEARCH_RESOURCE = Route('/api/support/log-search', SupportLogSearchResource)
         SUPERVISOR_RESOURCE = Route('/api/support/supervisor', SupervisorResource)
+        SUPPORT_INFO_RESOURCE = Route('/api/support/info', SupportInfoResource)
         HEALTH = Route('/api/health', HealthResource)
         NOTIFICATION_COLLECTION = Route('/api/notification', NotificationCollection)
         REPORT_PDF_TRACKER_COLLECTION = Route('/api/report/pdf-tracker', ReportPDFTrackerCollection)
@@ -225,15 +271,24 @@ class ROUTES(Enum):
         None, and the route is simply absent from the supported-route map.
         """
 
-        CONFIG = Route('/api/tql-config', ConfigResource)
+        CONFIG = Route('/api/tql-config', resource=ConfigResource)
         TEST_CONFIG = Route('/api/tql-config/test', TestConfigResource)
         JOB_REQUEST = Route('/api/job/request', JobRequestCollection)
         TASK_STATUS = Route('/api/task/status', TcveTaskStatusCollection)
         TASK = Route('/api/task', TcveTaskCollection)
         TASK_ITEM = Route('/api/task/{task_name}', TcveTaskCollection)
+        METRIC_TASK_RESOURCE = Route('/api/metric/task', MetricTaskResource)
         BATCH_ERROR = Route('/api/report/batch-error', TcveBatchErrorCollection)
         # Not a tcve-local resource -- this is the tcvf collection, already imported above.
         NOTIFICATION = Route('/api/notification', NotificationCollection)
+        APP_CONFIG = Route('/api/tc/app-config', TcAppConfig)
+        TC_CONFIG = Route('/api/tc-info', TcInfoResource)
+
+        SETTINGS = Route('/api/settings', SettingsResource)
+        SETTINGS_REVISIONS = Route('/api/settings/revisions', SettingsRevisionsResource)
+        SETTINGS_VALIDATE = Route('/api/settings/validate', SettingsValidateResource)
+        ONBOARDING = Route('/api/onboarding', OnboardingResource)
+        DOCS = Route('/api/docs', DocsResource)
 
     ALL_TIE = TIE
     ALL_TCVE = TCVE

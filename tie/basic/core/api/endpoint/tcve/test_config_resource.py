@@ -2,11 +2,11 @@
 
 # third-party
 import falcon
-from model.tql_config_model import TqlConfigPostModel
 from pydantic import ValidationError
 
 # first-party
 from core.api.endpoint.endpoint_base_abc import EndpointBaseABC
+from core.model.tcve.tql_config_model import TqlConfigPostModel
 
 
 class TestConfigResource(EndpointBaseABC):
@@ -39,7 +39,6 @@ class TestConfigResource(EndpointBaseABC):
 
         indicators = self.tcex.api.tc.v3.indicators(params=params)
         indicators.tql.set_raw_tql(tql)
-
         # A failing TQL must not report success. `contextlib.suppress(Exception)` swallowed
         # tcex's handle_error, then returned TC's raw error body — internals and all — under
         # a 200, so a validation endpoint answered "failed" with "OK". Surface it as a 400

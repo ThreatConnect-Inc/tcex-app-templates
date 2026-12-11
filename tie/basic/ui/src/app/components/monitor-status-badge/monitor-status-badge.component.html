@@ -1,16 +1,16 @@
 @switch (status?.toLowerCase()) {
     @case ('pass') {
-        <tcl-badge backgroundColor="#2a9d75" textColor="white">
+        <tcl-badge backgroundColor="var(--tcl-success)" textColor="var(--tcl-textOnPrimary)">
             <tcl-svg-icon name="check" [tclTooltip]="tooltip" />
         </tcl-badge>
     }
     @case ('fail') {
-        <tcl-badge backgroundColor="#d42534" textColor="white" [tclTooltip]="tooltip">
+        <tcl-badge backgroundColor="var(--tcl-error)" textColor="var(--tcl-textOnPrimary)" [tclTooltip]="tooltip">
             <tcl-svg-icon name="alert" />
         </tcl-badge>
     }
     @default {
-        <tcl-badge backgroundColor="#808ca8" textColor="white" [tclTooltip]="tooltip">
+        <tcl-badge backgroundColor="var(--tcl-textTertiary)" textColor="var(--tcl-textOnPrimary)" [tclTooltip]="tooltip">
             <tcl-svg-icon name="more-horizontal" />
         </tcl-badge>
     }

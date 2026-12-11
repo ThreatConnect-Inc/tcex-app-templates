@@ -30,9 +30,9 @@
     "template_path": "tie/basic/.gitignore"
   },
   ".gitlab-ci.yml": {
-    "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
+    "last_commit": "4bf96efd1f3717a302ee5f14ee0fbe869157a7e8",
     "managed": false,
-    "sha256": "422b5ae6b2ef376d01c479bd097d53231e286e60b336f1697eb4374860765494",
+    "sha256": "dc4bd8f3d8f828af43ec6b0cbbf35a2867f39cb2a11228abb10b518c98df1b8a",
     "template_path": "tie/basic/.gitlab-ci.yml"
   },
   ".prettierrc.json": {

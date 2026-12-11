@@ -1548,9 +1548,9 @@
     "template_path": "tie/basic/ui/src/app/app.component.ts"
   },
   "ui/src/app/app.module.ts": {
-    "last_commit": "ca21144cb59bd8ff8a4ff07140828e346940a869",
+    "last_commit": "7965145bee25574a25460cb638c8c3d860abff77",
     "managed": false,
-    "sha256": "aeabe5f2d75c71592d606f0b7ce383c8408299f736600d91a4785f12235b655e",
+    "sha256": "692c2ec0e3dc26ea0be937537d2972c5f8611606f7dc20aea05a9fcadbecf44f",
     "template_path": "tie/basic/ui/src/app/app.module.ts"
   },
   "ui/src/app/components/confirmation-modal/confirmation-modal.component.html": {
@@ -1734,9 +1734,9 @@
     "template_path": "tie/basic/ui/src/app/models/alerts/alert-message.model.ts"
   },
   "ui/src/app/models/monaco-editor-options.interface.ts": {
-    "last_commit": "4b491ad9c887023d3d83feb103e08394750895df",
+    "last_commit": "7965145bee25574a25460cb638c8c3d860abff77",
     "managed": false,
-    "sha256": "939de6bccf2831cd22680fe20c139fcac457ce356af41b3b0c731dfe85f2cf4d",
+    "sha256": "1ee2a8ed45f126360d33f368155b6fad881f92e70385dc61bb910101c6272169",
     "template_path": "tie/basic/ui/src/app/models/monaco-editor-options.interface.ts"
   },
   "ui/src/app/modules/nx-utils/nx-paginator.ts": {
@@ -2256,9 +2256,9 @@
     "template_path": "tie/basic/ui/src/app/service/tc-service/tc.service.ts"
   },
   "ui/src/app/service/theme-service/theme.service.ts": {
-    "last_commit": "4b491ad9c887023d3d83feb103e08394750895df",
+    "last_commit": "7965145bee25574a25460cb638c8c3d860abff77",
     "managed": false,
-    "sha256": "e64d8a786aa678b5e2755e723f354fd2a5667da5d2b3db4457fea0f1f5831232",
+    "sha256": "cc3bb9b169589fe56cd1274d82bd742ea215a41bf840ea9df6f69b36f7550bfc",
     "template_path": "tie/basic/ui/src/app/service/theme-service/theme.service.ts"
   },
   "ui/src/app/service/validators-service/validators.service.ts": {

@@ -82,8 +82,40 @@ import { JsonFormatPipe } from './pipes/json-format/json-format.pipe';
 import { SafeHtmlPipe } from './pipes/safe-html/safe-html.pipe';
 import { WIN_PROVIDERS } from './service/window-service/window.service';
 
+/**
+ * Monaco only takes hex colors, not CSS variables, so read the --tcl-* token values from a hidden element
+ * carrying the theme class and build the editor theme from them.
+ */
+function defineEditorTheme(name: string, base: string, themeClass: string) {
+    const probe = document.createElement('div');
+    probe.className = themeClass;
+    probe.style.display = 'none';
+    document.body.appendChild(probe);
+    const styles = getComputedStyle(probe);
+    const token = (key: string) => styles.getPropertyValue(`--tcl-${key}`).trim();
+    (window as any).monaco.editor.defineTheme(name, {
+        base,
+        inherit: true,
+        rules: [],
+        colors: {
+            'editor.background': token('base02'),
+            'editor.foreground': token('textBody'),
+            'editorLineNumber.foreground': token('textTertiary'),
+            'editorLineNumber.activeForeground': token('textBody'),
+            'editor.lineHighlightBackground': token('hoverMain'),
+            'editor.lineHighlightBorder': token('hoverMain'),
+            'editor.selectionBackground': token('activeMain'),
+            'editorWidget.background': token('base02'),
+            'editorWidget.border': token('border01'),
+        },
+    });
+    probe.remove();
+}
+
 export function onMonacoLoad() {
     // console.log((window as any).monaco); // for debugging
+    defineEditorTheme('dm-light', 'vs', 'implicit-light-theme');
+    defineEditorTheme('dm-dark', 'vs-dark', 'dark');
     const uri = (window as any).monaco.Uri.parse('a://b/foo.json');
     (window as any).monaco.languages.json.jsonDefaults.setDiagnosticsOptions({
         validate: true,

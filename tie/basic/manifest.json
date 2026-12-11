@@ -1502,7 +1502,7 @@
   "ui/.angular/cache/18.1.4/tmp/.tsbuildinfo": {
     "last_commit": "",
     "managed": false,
-    "sha256": "91c681d8527e1cdbc572cf04c681e246bc6596999b827240b37232b21f5ce452",
+    "sha256": "bf99583f94ab796124ddd9915eccb58b2e55eef7ad78fff4da6522305247bcd6",
     "template_path": "tie/basic/ui/.angular/cache/18.1.4/tmp/.tsbuildinfo"
   },
   "ui/.angular/cache/18.1.4/tmp/angular-compiler.db": {
@@ -1514,7 +1514,7 @@
   "ui/.angular/cache/18.1.4/tmp/angular-compiler.db-lock": {
     "last_commit": "",
     "managed": false,
-    "sha256": "ca6dc89086c635b0d316b18382cc7ec456bfb16c6f75f9b5fe65ef7a8da12725",
+    "sha256": "fa43b3bbe8e8d1ae35e039427ad0079e2ec3cc55b4ae438cc730e6ba27c451b2",
     "template_path": "tie/basic/ui/.angular/cache/18.1.4/tmp/angular-compiler.db-lock"
   },
   "ui/.eslintrc.json": {
@@ -1590,9 +1590,9 @@
     "template_path": "tie/basic/ui/src/app/app.component.ts"
   },
   "ui/src/app/app.module.ts": {
-    "last_commit": "0b26401dd8b89f670175f99701b11d29bb0e095e",
+    "last_commit": "87459fc8b97c4becfbfcde81f1e337ba34f483c6",
     "managed": false,
-    "sha256": "aeabe5f2d75c71592d606f0b7ce383c8408299f736600d91a4785f12235b655e",
+    "sha256": "692c2ec0e3dc26ea0be937537d2972c5f8611606f7dc20aea05a9fcadbecf44f",
     "template_path": "tie/basic/ui/src/app/app.module.ts"
   },
   "ui/src/app/components/confirmation-modal/confirmation-modal.component.html": {
@@ -1776,9 +1776,9 @@
     "template_path": "tie/basic/ui/src/app/models/alerts/alert-message.model.ts"
   },
   "ui/src/app/models/monaco-editor-options.interface.ts": {
-    "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
+    "last_commit": "87459fc8b97c4becfbfcde81f1e337ba34f483c6",
     "managed": false,
-    "sha256": "939de6bccf2831cd22680fe20c139fcac457ce356af41b3b0c731dfe85f2cf4d",
+    "sha256": "1ee2a8ed45f126360d33f368155b6fad881f92e70385dc61bb910101c6272169",
     "template_path": "tie/basic/ui/src/app/models/monaco-editor-options.interface.ts"
   },
   "ui/src/app/modules/nx-utils/nx-paginator.ts": {
@@ -2298,9 +2298,9 @@
     "template_path": "tie/basic/ui/src/app/service/tc-service/tc.service.ts"
   },
   "ui/src/app/service/theme-service/theme.service.ts": {
-    "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
+    "last_commit": "87459fc8b97c4becfbfcde81f1e337ba34f483c6",
     "managed": false,
-    "sha256": "e64d8a786aa678b5e2755e723f354fd2a5667da5d2b3db4457fea0f1f5831232",
+    "sha256": "cc3bb9b169589fe56cd1274d82bd742ea215a41bf840ea9df6f69b36f7550bfc",
     "template_path": "tie/basic/ui/src/app/service/theme-service/theme.service.ts"
   },
   "ui/src/app/service/validators-service/validators.service.ts": {

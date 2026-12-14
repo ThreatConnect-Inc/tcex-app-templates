@@ -3,7 +3,7 @@ import { catchError, EMPTY, finalize, tap } from 'rxjs';
 import { Component, DestroyRef, EventEmitter, inject, OnInit, Output } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { AlertBoxType } from '@tc-eng/component-library';
+import { AlertBoxType } from '@intg/component-library';
 import {
     AppService,
     Form,

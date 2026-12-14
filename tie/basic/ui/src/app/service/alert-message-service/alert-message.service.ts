@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { AlertToastMessageService } from '@tc-eng/component-library';
+import { AlertToastMessageService } from '@intg/component-library';
 
 import { AlertMessage } from './alert-message-interface';
 

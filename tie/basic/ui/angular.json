@@ -75,7 +75,7 @@
             "scripts": [],
             "stylePreprocessorOptions": {
               "includePaths": [
-                "node_modules/@tc-eng/component-library"
+                "node_modules/@intg/component-library"
               ]
             },
             "styles": [

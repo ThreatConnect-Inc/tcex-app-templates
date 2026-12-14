@@ -3,8 +3,8 @@ import { catchError, finalize, mergeMap, tap } from 'rxjs';
 import { Component, Input, OnChanges, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { MenuItem, Table } from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+import { MenuItem, Table } from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 import { NxPaginator } from 'src/app/modules/nx-utils/nx-paginator';
 import { NxTable } from 'src/app/modules/nx-utils/nx-table';
 import { BaseHttpErrorResponse } from 'src/app/service/base-service/base-http-error-response';

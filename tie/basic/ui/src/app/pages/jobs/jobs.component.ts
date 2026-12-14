@@ -4,8 +4,8 @@ import { Component, DestroyRef, inject, OnDestroy, OnInit, ViewChild } from '@an
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 
-import { CheckboxState, MenuItemEvent, MenuItemType, Table } from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+import { CheckboxState, MenuItemEvent, MenuItemType, Table } from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 import { GeneratedFormComponent } from 'src/app/components/generated-form/generated-form.component';
 import { NxPaginator } from 'src/app/modules/nx-utils/nx-paginator';
 import { NxTable } from 'src/app/modules/nx-utils/nx-table';

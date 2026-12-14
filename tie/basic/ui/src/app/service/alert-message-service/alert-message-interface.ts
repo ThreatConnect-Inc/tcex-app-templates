@@ -1,4 +1,4 @@
-import { AlertToastAction, Message } from '@tc-eng/component-library';
+import { AlertToastAction, Message } from '@intg/component-library';
 
 export interface AlertMessage extends Message {
     alertId?: string;

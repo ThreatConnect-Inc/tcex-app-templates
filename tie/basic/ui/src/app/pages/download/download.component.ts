@@ -1,5 +1,5 @@
 import { Component, DestroyRef, ViewChild, inject } from '@angular/core';
-import { CheckboxState, MenuItemType } from '@tc-eng/component-library';
+import { CheckboxState, MenuItemType } from '@intg/component-library';
 import { BehaviorSubject, Observable, delay, finalize, tap } from 'rxjs';
 import { MonacoEditorOptions } from 'src/app/models/monaco-editor-options.interface';
 import { AppService } from 'src/app/service/app-service/app.service';

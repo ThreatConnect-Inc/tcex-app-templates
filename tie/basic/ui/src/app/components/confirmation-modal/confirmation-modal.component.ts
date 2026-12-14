@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-import { ButtonTheme } from '@tc-eng/component-library';
+import { ButtonTheme } from '@intg/component-library';
 
 export interface ConfirmationModalConfig {
     title: string;

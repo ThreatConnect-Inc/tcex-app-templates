@@ -1,26 +1,30 @@
-"""Task Module — Egress "Preview" (STIX dry run, no upload, nothing persisted)."""
+"""Task Module — Egress "Preview" (dry run, no upload, nothing persisted)."""
 
 import itertools
 from abc import ABC, abstractmethod
 from functools import cached_property
 
 import arrow
-from pydantic import BaseModel
-
-from core.model.tcve.tql_config_model import TqlConfigPostModel, build_owner_type_tql
+from core.service.tcve.tql_builder import build_owner_type_tql
 from core.service.tcve.tql_iterator_service import TqlIteratorService
+from pydantic import BaseModel
 
 PREVIEW_RESULT_CAP = 100
 
 
 class PreviewResult(BaseModel):
-    """Result of a Preview dry run."""
+    """Result of a Preview dry run.
+
+    `entries` holds whatever the app's `transform_indicator()` returns (STIX objects,
+    plain host/URL rows, ...). The field name stays the same for every app, so the
+    Configure page reads `entries` no matter what the app sends.
+    """
 
     total_count: int
     returned_count: int
     cap: int
     truncated: bool
-    stix_objects: list[dict]
+    entries: list[dict]
 
 
 class PreviewTQLConfigABC(ABC):
@@ -44,8 +48,8 @@ class PreviewTQLConfigABC(ABC):
         """The shared pagination service (`TqlIteratorService`) this preview delegates to."""
         return TqlIteratorService(self.tcex, self.log)
 
-    def run(self, tql_config: TqlConfigPostModel, cap: int = PREVIEW_RESULT_CAP) -> PreviewResult:
-        """Run one bounded TC v3 query and convert up to *cap* matches to STIX.
+    def run(self, tql_config, cap: int = PREVIEW_RESULT_CAP) -> PreviewResult:
+        """Run one bounded TC v3 query and convert up to *cap* matches with `transform_indicator()`.
 
         `resultLimit` only sets the page *size* each request returns — pagination keeps
         following pages until the *entire* result set is exhausted, regardless of
@@ -105,7 +109,7 @@ class PreviewTQLConfigABC(ABC):
             returned_count=len(transformed_objects),
             cap=cap,
             truncated=total_count > len(transformed_objects),
-            stix_objects=transformed_objects,
+            entries=transformed_objects,
         )
 
     @abstractmethod

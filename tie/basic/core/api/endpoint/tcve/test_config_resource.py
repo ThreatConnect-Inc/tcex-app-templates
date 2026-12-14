@@ -2,11 +2,11 @@
 
 # third-party
 import falcon
-from pydantic import ValidationError
 
 # first-party
 from core.api.endpoint.endpoint_base_abc import EndpointBaseABC
-from core.model.tcve.tql_config_model import TqlConfigPostModel
+from model.tql_config_model import TqlConfigPostModel
+from pydantic import ValidationError
 
 
 class TestConfigResource(EndpointBaseABC):
@@ -26,16 +26,19 @@ class TestConfigResource(EndpointBaseABC):
             f'({",".join(types)})'
         )
 
-        sorting = f'{tql_config.sort_field} {tql_config.sort_direction}'
-        if tql_config.sort_field.lower() != 'id':
-            sorting += ' ID DESC'
-
         params = {
             'count': 'true',
             'fields': [],
             'resultLimit': 1,
-            'sorting': sorting,
         }
+
+        # Sort is optional: an app's TQL config model may not have it.
+        sort_field = getattr(tql_config, 'sort_field', None)
+        if sort_field is not None:
+            sorting = f'{sort_field} {tql_config.sort_direction}'
+            if sort_field.lower() != 'id':
+                sorting += ' ID DESC'
+            params['sorting'] = sorting
 
         indicators = self.tcex.api.tc.v3.indicators(params=params)
         indicators.tql.set_raw_tql(tql)

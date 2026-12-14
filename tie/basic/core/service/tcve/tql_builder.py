@@ -97,3 +97,32 @@ class TqlBuilder:
         if isinstance(value, datetime):
             return value.strftime('%Y-%m-%dT%H:%M:%SZ')
         return value
+
+
+def build_owner_type_tql(tql_config) -> tuple[str, dict]:
+    """Build the owner/type-scoped TQL clause and REST params for a TQL config.
+
+    When the config has exactly one owner, the REST-level `owner` param is used instead of
+    an `ownerName in (...)` TQL clause (returned in the params dict). When it has zero or
+    multiple owners, the existing `ownerName in (...)` TQL clause is kept and no `owner`
+    param is set. `typeName in (...)` is always kept in the TQL string.
+
+    `tql_config` is the app's own TQL config model (`model.tql_config_model`); only its
+    `owners`, `types` and `tql` are read, so any app model works.
+
+    Returns a `(tql, params)` tuple; `params` is empty unless the single-owner case applies.
+    """
+    types = {f'"{t.split(":")[0]}"' for t in tql_config.types}
+    params: dict = {}
+
+    if len(tql_config.owners) == 1:
+        params['owner'] = tql_config.owners[0]
+        tql = f'({tql_config.tql}) and typeName in ({",".join(types)})'
+    else:
+        owners = [f'"{o}"' for o in tql_config.owners]
+        tql = (
+            f'({tql_config.tql}) and ownerName in ({",".join(owners)}) and typeName in '
+            f'({",".join(types)})'
+        )
+
+    return tql, params

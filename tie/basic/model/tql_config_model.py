@@ -1,5 +1,10 @@
 """Models for the Configure page's saved TQL export configurations.
 
+App-owned (not core): each egress app shapes its own configs, for example an app
+can drop sort. Core's Configure endpoints import these from `model.tql_config_model`,
+and JsonDB stores the records under this module path, so the app's Download and
+Scheduler tasks must load this same model.
+
 A TQL config is a user-authored, saved query (owners + indicator types + free-text
 TQL + sort) that the egress Download task executes in full on every scheduled run.
 `TqlConfigModel` represents a persisted record as returned to the UI (GET
@@ -9,10 +14,9 @@ save/test (POST /api/tql-config, POST /api/tql-config/test).
 
 import re
 
-from pydantic import BaseModel, field_validator
-
 from core.json_db import Index
 from core.model.model_base import ModelBase
+from pydantic import BaseModel, field_validator
 
 
 class TqlConfigModel(ModelBase):
@@ -69,29 +73,3 @@ class TqlConfigPostModel(BaseModel):
                 'types are controlled exclusively by the Owners and Indicator Types dropdowns.'
             )
         return v
-
-
-def build_owner_type_tql(tql_config: TqlConfigModel | TqlConfigPostModel) -> tuple[str, dict]:
-    """Build the owner/type-scoped TQL clause and REST params for a TQL config.
-
-    When the config has exactly one owner, the REST-level `owner` param is used instead of
-    an `ownerName in (...)` TQL clause (returned in the params dict). When it has zero or
-    multiple owners, the existing `ownerName in (...)` TQL clause is kept and no `owner`
-    param is set. `typeName in (...)` is always kept in the TQL string.
-
-    Returns a `(tql, params)` tuple; `params` is empty unless the single-owner case applies.
-    """
-    types = {f'"{t.split(":")[0]}"' for t in tql_config.types}
-    params: dict = {}
-
-    if len(tql_config.owners) == 1:
-        params['owner'] = tql_config.owners[0]
-        tql = f'({tql_config.tql}) and typeName in ({",".join(types)})'
-    else:
-        owners = [f'"{o}"' for o in tql_config.owners]
-        tql = (
-            f'({tql_config.tql}) and ownerName in ({",".join(owners)}) and typeName in '
-            f'({",".join(types)})'
-        )
-
-    return tql, params

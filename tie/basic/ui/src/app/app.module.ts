@@ -52,7 +52,7 @@ import {
     TextInputModule,
     ToggleModule,
     TooltipModule,
-} from '@tc-eng/component-library';
+} from '@intg/component-library';
 import { MonacoEditorModule, NgxMonacoEditorConfig } from 'ngx-monaco-editor-v2';
 
 import { AppRoutingModule } from './app-routing.module';

@@ -2,8 +2,8 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 
-import { ButtonTheme, DrawerSide } from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+import { ButtonTheme, DrawerSide } from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 import { mergeMap, tap } from 'rxjs/operators';
 
 import { NxPaginator } from '../../modules/nx-utils/nx-paginator';

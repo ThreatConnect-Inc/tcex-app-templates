@@ -14,7 +14,7 @@ import {
     info,
     moreHorizontal,
     trash,
-} from '@tc-eng/component-library';
+} from '@intg/component-library';
 
 import { AppConfig, AppService } from './service/app-service/app.service';
 import { OnboardingService } from './service/onboarding-service/onboarding.service';

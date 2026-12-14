@@ -3,7 +3,7 @@ import { Observable, throwError } from 'rxjs';
 import { HttpErrorResponse, HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
-import { AlertToastMessage } from '@tc-eng/component-library';
+import { AlertToastMessage } from '@intg/component-library';
 import { catchError } from 'rxjs/operators';
 import { AlertMessageService } from 'src/app/service/alert-message-service/alert-message.service';
 

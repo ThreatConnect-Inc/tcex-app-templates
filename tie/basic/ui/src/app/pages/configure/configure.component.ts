@@ -23,8 +23,8 @@ import {
     MenuItemListSettings,
     MenuItemType,
     Table,
-} from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+} from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 
 import { NxTable } from '../../modules/nx-utils/nx-table';
 import { AppService } from '../../service/app-service/app.service';

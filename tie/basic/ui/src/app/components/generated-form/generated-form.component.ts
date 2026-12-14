@@ -15,7 +15,7 @@ import {
     CheckboxState,
     MenuItemListSettings,
     MenuItemType,
-} from '@tc-eng/component-library';
+} from '@intg/component-library';
 import { Form } from 'src/app/service/app-service/app.service';
 import { ValidatorsService } from 'src/app/service/validators-service/validators.service';
 

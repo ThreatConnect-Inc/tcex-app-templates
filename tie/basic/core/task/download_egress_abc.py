@@ -7,15 +7,16 @@ from functools import cached_property
 
 from tcex.api.tc.v3.object_collection_abc import ObjectCollectionABC
 
+from core.service.tcve.tql_builder import TqlBuilder
 from core.service.tcve.tql_iterator_service import (
-    DynamicPageSizer,  # noqa: F401 - re-exported for backwards compatibility
+    DynamicPageSizer,
     TqlIteratorService,
 )
 from core.task.download_abc import DownloadABC
 
 logger = logging.getLogger('tcex')
 
-__all__ = ['DownloadEgressABC', 'DynamicPageSizer']
+__all__ = ['DownloadEgressABC', 'DynamicPageSizer', 'TqlBuilder']
 
 
 class DownloadEgressABC(DownloadABC, ABC):

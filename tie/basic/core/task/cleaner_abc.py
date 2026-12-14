@@ -1,10 +1,18 @@
-"""Cleaner"""
+"""Cleaner base class.
+
+Every stored model the cleaner keeps bounded is registered with `register_model`, together
+with the function that cleans it. The `remove_*` helpers cover the common rules (age, row
+count, rows whose parent is gone) for those functions to call. The optional app-level
+`task/cleaner.py` subclasses it to register the app's own models.
+"""
 
 import shutil
 import time
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from functools import cached_property
 from pathlib import Path
+from typing import NamedTuple
 
 from tcex import TcEx
 
@@ -31,8 +39,22 @@ class TaskSettingCustomModel(TaskSettingModel):
     max_notification_age_days: int
 
 
-class Cleaner(TaskABC):
-    """Clean all working directories and DB entries."""
+class CleanModel(NamedTuple):
+    """A stored model and the function that cleans it."""
+
+    model: type
+    cleaner: Callable[[], None]
+
+
+class CleanerABC(TaskABC):
+    """Clean all working directories and DB entries.
+
+    Models are cleaned in registration order, each in isolation: one that raises is logged
+    and the rest still run. Registered by default: job requests, batch errors, the per-job
+    batch error index, and notifications. Job requests go first so the models whose rows
+    belong to a job see the jobs that are left. Subclasses call `register_model` to add the
+    app's own stored models.
+    """
 
     def __init__(self, settings: SettingModelBase, tcex: TcEx, db: JsonDB, tasks: Tasks):
         """Initialize class properties."""
@@ -40,6 +62,98 @@ class Cleaner(TaskABC):
         self.tasks = tasks
         self.process = None
         self.job_dao = JobRequestDAO(self.db, self.settings)
+        self.clean_models: list[CleanModel] = []
+        self.register_model(self.job_dao.model, self._clean_job_requests)
+        self.register_model(BatchErrorModel, self._clean_batch_errors)
+        self.register_model(JobBatchErrorIndexModel, self._clean_batch_error_index)
+        self.register_model(NotificationModel, self._clean_notifications)
+
+    def register_model(self, model: type, cleaner: Callable[[], None]):
+        """Register a stored model and the function (no arguments) that cleans it.
+
+        `model` names the model in the log if the function raises.
+        """
+        self.clean_models.append(CleanModel(model, cleaner))
+
+    # -- helpers for cleaner functions -------------------------------------------------------
+
+    def remove_older_than(self, model: type, days: int, field: str = 'date_added'):
+        """Remove rows whose `field` (a datetime) is more than `days` days old.
+
+        Rows without the field are kept.
+        """
+        cutoff = self._naive_utc(datetime.now(UTC) - timedelta(days=days))
+
+        def is_expired(entity) -> bool:
+            value = getattr(entity, field, None)
+            return value is not None and self._naive_utc(value) < cutoff
+
+        for entity in self.db.load_all(model, where=is_expired):
+            self.db.delete(entity)
+
+    def remove_over_count(self, model: type, max_count: int):
+        """Keep the newest `max_count` rows and remove the rest."""
+        for path in self.db.get_paths(model, sort_order=SortOrder.DESC)[max_count:]:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError as ex:
+                app_exception(ex, f'failure=failed-capping-model, path={path}')
+
+    def remove_orphans(self, model: type, field: str, parent_model: type):
+        """Remove rows whose `field` holds the id of a `parent_model` row that is gone.
+
+        Loads every row of `model`. Run it before `remove_over_count`, so the count only
+        keeps rows that still have a parent.
+        """
+        parent_ids = [self.db.get_index_from_path(path) for path in self.db.get_paths(parent_model)]
+        model_dao = JsonDBDAO(self.db, model)
+        for entity in model_dao.get_all(where={field: where.not_(where.is_in(parent_ids))}):
+            model_dao.delete(entity)
+
+    @staticmethod
+    def _naive_utc(value: datetime) -> datetime:
+        """Return a datetime as naive UTC.
+
+        date_added is saved without a timezone, so it loads back naive (UTC); comparing it
+        to an aware datetime raises TypeError.
+        """
+        return value.astimezone(UTC).replace(tzinfo=None) if value.tzinfo else value
+
+    # -- default cleaner functions -----------------------------------------------------------
+
+    def _clean_job_requests(self):
+        """Clean finished job requests over max_jobs.
+
+        Keeping running and retrying jobs and the latest scheduled job per pipeline is
+        handled by `get_jobs_to_clean`. Each job's batch error index is removed by
+        `_clean_batch_error_index`.
+        """
+        for job in self.job_dao.get_jobs_to_clean(self.task_settings.max_jobs):
+            self.log.debug(f'task-event=clean-job-request, job={job}')
+            self.job_dao.delete(job)
+
+    def _clean_batch_errors(self):
+        """Clean batch errors: whose job is gone, or over the cap.
+
+        No age rule: a batch error lives as long as its job, and goes as an orphan once
+        `_clean_job_requests` removes the job. Orphans go before the cap, so the cap keeps the
+        newest rows that still have a job.
+        """
+        self.remove_orphans(BatchErrorModel, 'request_id', self.job_dao.model)
+        # Read live off settings, not task_settings — task_settings is a @cached_property and
+        # the cleaner is a long-lived singleton, so baking a settings value in there would
+        # freeze it at first access (same bug class as Scheduler.frequency).
+        self.remove_over_count(BatchErrorModel, self.settings.app_settings.max_batch_errors)
+
+    def _clean_batch_error_index(self):
+        """Clean the per-job batch error index of jobs that are gone."""
+        self.remove_orphans(JobBatchErrorIndexModel, 'request_id', self.job_dao.model)
+
+    def _clean_notifications(self):
+        """Clean notifications older than max_notification_age_days."""
+        self.remove_older_than(NotificationModel, self.task_settings.max_notification_age_days)
+
+    # -- task --------------------------------------------------------------------------------
 
     @staticmethod
     def _days_to_seconds(days: int) -> int:
@@ -80,9 +194,7 @@ class Cleaner(TaskABC):
             self._remove_request_dir(request_dir)
 
     def _trim_by_disk_usage(self, dirs: list[Path]):
-        """Remove oldest dirs first (dirs must already be sorted oldest-first) while
-        disk usage remains at or above the configured threshold.
-        """
+        """Remove oldest dirs (sorted oldest-first) while disk usage is at/above the threshold."""
         for request_dir in dirs:
             if self._disk_usage < self.task_settings.max_disk_percent_usage:
                 break
@@ -114,48 +226,6 @@ class Cleaner(TaskABC):
         except Exception as ex:
             app_exception(ex, 'failure=failed-cleaning-job-dirs')
 
-    def _clean_batch_errors(self):
-        """Clean batch errors: remove orphans and enforce cap."""
-        try:
-            job_ids = self.job_dao.get_all_job_ids()
-            for batch_error in self.batch_error_dao.get_all(
-                where={'request_id': where.not_(where.is_in(job_ids))}
-            ):
-                self.batch_error_dao.delete(batch_error)
-
-            # Cap total batch errors to prevent unbounded growth. Read live off settings,
-            # not task_settings — task_settings is a @cached_property and Cleaner is a
-            # long-lived singleton, so baking a settings value in there would freeze it
-            # at first access (same bug class as Scheduler.frequency).
-            max_batch_errors = self.settings.app_settings.max_batch_errors
-            for path in self.db.get_paths(BatchErrorModel, sort_order=SortOrder.DESC)[
-                max_batch_errors:
-            ]:
-                try:
-                    path.unlink(missing_ok=True)
-                except OSError as ex:
-                    app_exception(ex, f'failure=failed-capping-batch-error, path={path}')
-        except Exception as ex:
-            # log exception
-            app_exception(ex, 'failure=failed-cleaning-batch-errors')
-
-    def _clean_job_requests(self):
-        """Clean files in the common directories."""
-        try:
-            for job in self.job_dao.get_jobs_to_clean(self.task_settings.max_jobs):
-                self.log.debug(f'task-event=clean-job-request, job={job}')
-                self.job_dao.delete(job)
-                try:
-                    self.db.delete(self.db.load(JobBatchErrorIndexModel, job.request_id))
-                except FileNotFoundError:
-                    self.log.warning(
-                        'task-event=error-index-not-found, request_id=%s',
-                        job.request_id,
-                    )
-        except Exception as ex:
-            # log exception
-            app_exception(ex, 'failure=failed-cleaning-job-request')
-
     @property
     def _disk_usage(self) -> int:
         """Return True if the disk usage has been exceeded."""
@@ -176,36 +246,19 @@ class Cleaner(TaskABC):
     def cleaner(self):
         """Run the general cleaner task."""
         # clean db
-        self._clean_job_requests()
-        self._clean_batch_errors()
+        for entry in self.clean_models:
+            try:
+                entry.cleaner()
+            except Exception as ex:
+                app_exception(ex, f'failure=failed-cleaning-model, model={entry.model.__name__}')
 
         # clean done/failed job request directories
         self._clean_job_dirs()
-
-    def _clean_notifications(self):
-        """Remove notifications older than max_notification_age_days."""
-        try:
-            cutoff = datetime.now(UTC) - timedelta(
-                days=self.task_settings.max_notification_age_days
-            )
-            for notification in self.db.load_all(
-                NotificationModel,
-                where=lambda n: n.date_added < cutoff,
-            ):
-                self.db.delete(notification)
-        except Exception as ex:
-            app_exception(ex, 'failure=failed-cleaning-notifications')
 
     def run(self):
         """Run the task."""
         for task in self.tasks.all():
             task.cleaner()
-        self._clean_notifications()
-
-    @cached_property
-    def batch_error_dao(self) -> JsonDBDAO:
-        """Return a new instance of the DAO."""
-        return JsonDBDAO(self.db, BatchErrorModel)
 
     @cached_property
     def task_settings(self) -> 'TaskSettingCustomModel':
@@ -220,6 +273,5 @@ class Cleaner(TaskABC):
             max_done_working_dir_size_bytes=15 * 1024 * 1024 * 1024,  # 15 GB
             max_job_age_days=28,
             max_jobs=500,
-            max_ttl_batch_error=(60 * 60 * 24 * 90),  # 90 days
             max_notification_age_days=30,
         )

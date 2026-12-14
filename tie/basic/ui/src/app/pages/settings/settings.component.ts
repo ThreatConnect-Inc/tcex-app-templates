@@ -4,7 +4,7 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { AlertMessageService } from 'src/app/service/alert-message-service/alert-message.service';
-import { AlertBoxType, ButtonTheme } from '@tc-eng/component-library';
+import { AlertBoxType, ButtonTheme } from '@intg/component-library';
 import {
     AppService,
     Form,

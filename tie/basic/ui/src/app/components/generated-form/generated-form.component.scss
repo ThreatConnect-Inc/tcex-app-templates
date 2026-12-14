@@ -68,7 +68,7 @@
 
     // Reads as a divider for the fields beneath it, not floating centred text.
     .form-group__title {
-        border-bottom: 1px solid rgba(127, 127, 127, 0.25);
+        border-bottom: 1px solid var(--tcl-border02);
         margin: 0 0 1.25rem;
         max-width: var(--field-measure);
         opacity: 0.65;

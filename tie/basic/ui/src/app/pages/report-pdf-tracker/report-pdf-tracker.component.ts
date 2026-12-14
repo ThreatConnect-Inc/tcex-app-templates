@@ -1,6 +1,6 @@
 import { Component, ViewChild } from '@angular/core';
-import { Table } from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+import { Table } from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 import { catchError, tap } from 'rxjs';
 import { NxPaginator } from 'src/app/modules/nx-utils/nx-paginator';
 import { NxTable } from 'src/app/modules/nx-utils/nx-table';

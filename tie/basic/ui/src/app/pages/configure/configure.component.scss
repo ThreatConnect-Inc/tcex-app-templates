@@ -12,11 +12,11 @@
     width: 100%;
     min-height: 80px;
     padding: var(--tcl-spacing-3, 8px) var(--tcl-spacing-4, 12px);
-    background: var(--tcl-base02, #1e1e2e);
-    color: var(--tcl-textBody, #e0e0e0);
-    border: 1px solid var(--tcl-border, #444);
+    background: var(--tcl-base02);
+    color: var(--tcl-textBody);
+    border: 1px solid var(--tcl-border01);
     border-radius: 4px;
-    font-size: var(--tcl-font-size-body2, 0.875rem);
+    font-size: var(--tcl-font-size-13);
     font-family: inherit;
     line-height: 1.5;
     resize: vertical;
@@ -25,11 +25,11 @@
 
     &:focus {
         outline: none;
-        border-color: var(--tcl-brand, #5a8dee);
+        border-color: var(--tcl-primary);
     }
 
     &::placeholder {
-        color: var(--tcl-textTertiary, #888);
+        color: var(--tcl-textTertiary);
     }
 }
 
@@ -58,11 +58,11 @@
     text-align: center;
 
     &:hover {
-        background: var(--tcl-base03, rgba(0, 0, 0, 0.05));
+        background: var(--tcl-base03);
     }
 
     &:active {
-        background: var(--tcl-base04, rgba(0, 0, 0, 0.08));
+        background: var(--tcl-base04);
     }
 }
 
@@ -81,25 +81,25 @@
     align-items: flex-start;
     gap: 0.75rem;
     padding: 0.875rem 1rem;
-    border: 1px solid var(--tcl-borderColor, #444);
+    border: 1px solid var(--tcl-border01);
     border-radius: 6px;
     cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease;
 
     &:hover {
-        border-color: var(--tcl-brand, #5a8dee);
-        background: var(--tcl-base03, rgba(90, 141, 238, 0.06));
+        border-color: var(--tcl-primary);
+        background: var(--tcl-base03);
     }
 
     &.selected {
-        border-color: var(--tcl-brand, #5a8dee);
-        background: var(--tcl-base03, rgba(90, 141, 238, 0.06));
+        border-color: var(--tcl-primary);
+        background: var(--tcl-base03);
     }
 
     input[type='radio'] {
         margin-top: 0.2rem;
         flex-shrink: 0;
-        accent-color: var(--tcl-brand, #5a8dee);
+        accent-color: var(--tcl-primary);
         cursor: pointer;
     }
 }
@@ -112,12 +112,12 @@
 
 .save-option-card-title {
     font-weight: 600;
-    font-size: var(--tcl-font-size-body1, 0.9375rem);
-    color: var(--tcl-textPrimary);
+    font-size: var(--tcl-font-size-13);
+    color: var(--tcl-textBody);
 }
 
 .save-option-card-desc {
-    font-size: var(--tcl-font-size-body2, 0.875rem);
-    color: var(--tcl-textTertiary, #888);
+    font-size: var(--tcl-font-size-13);
+    color: var(--tcl-textTertiary);
     line-height: 1.45;
 }

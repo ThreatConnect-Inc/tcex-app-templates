@@ -124,7 +124,7 @@ class TcAppConfig(EndpointBaseABC):
     ):
         """Get the UI configuration for the App."""
         ui_config = {}
-        brand = 'threatconnect'
+        brand = 'dataminr'
 
         if UIConfigBuilder:
             ui_config_builder = UIConfigBuilder(self)

@@ -7,11 +7,11 @@ from threading import Lock
 
 # third-party
 import falcon
-from pydantic import ValidationError
 
 # first-party
 from core.api.endpoint.endpoint_base_abc import EndpointBaseABC
-from core.model.tcve.tql_config_model import TqlConfigModel, TqlConfigPostModel
+from model.tql_config_model import TqlConfigModel, TqlConfigPostModel
+from pydantic import ValidationError
 
 
 class ConfigResource(EndpointBaseABC):
@@ -59,16 +59,10 @@ class ConfigResource(EndpointBaseABC):
                     for c in configs:
                         c.version = new_version
 
+                # Copy every field the app's post model has, so an app model with fewer
+                # fields (no sort, for example) saves the same way.
                 for c in configs:
-                    record = TqlConfigModel(
-                        rank=c.rank,
-                        owners=','.join(c.owners),
-                        sort_direction=c.sort_direction,
-                        sort_field=c.sort_field,
-                        tql=c.tql,
-                        types=','.join(c.types),
-                        version=c.version,
-                    )
+                    record = TqlConfigModel(**c.model_dump())
                     self.db.save(record)
 
             resp.media = {'saved': len(configs)}

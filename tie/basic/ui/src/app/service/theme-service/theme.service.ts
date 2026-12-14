@@ -18,7 +18,7 @@ export class ThemeService {
         minimap: { enabled: false },
         readOnly: false,
         scrollBeyondLastLine: false,
-        theme: 'vs-light',
+        theme: 'dm-light',
         wordWrap: 'on',
     };
     private _monacoEditorOptionsReadOnly: MonacoEditorOptions = {
@@ -55,15 +55,15 @@ export class ThemeService {
 
         this._monacoEditorOptions = {
             ...this._monacoEditorOptions,
-            theme: theme === 'light' ? 'vs-light' : 'vs-dark',
+            theme: theme === 'light' ? 'dm-light' : 'dm-dark',
         };
         this._monacoEditorOptionsReadOnly = {
             ...this._monacoEditorOptionsReadOnly,
-            theme: theme === 'light' ? 'vs-light' : 'vs-dark',
+            theme: theme === 'light' ? 'dm-light' : 'dm-dark',
         };
         this._monacoEditorOptionsWorkBench = {
             ...this._monacoEditorOptionsWorkBench,
-            theme: theme === 'light' ? 'vs-light' : 'vs-dark',
+            theme: theme === 'light' ? 'dm-light' : 'dm-dark',
         };
         this._editorOptions.next(this._monacoEditorOptions);
         this._editorOptionsReadOnly.next(this._monacoEditorOptionsReadOnly);

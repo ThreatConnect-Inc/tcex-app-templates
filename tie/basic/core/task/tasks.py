@@ -195,16 +195,6 @@ class Tasks:
 
     def kill_all(self):
         """Kill all multi-process."""
-        max_wait = 30
-        deadline = time.time() + max_wait
-
-        # wait for up to "max_wait"
-        self.log.trace(f'action=kill_all-wait-for-task-completion, max-seconds={max_wait}')
-        while True:
-            # allow processes to wrap up current work before exiting App
-            if time.time() > deadline or len(self.alive()) == 0:
-                break
-            time.sleep(1)
         for task in self.all():
             self.kill(task)
 
@@ -227,7 +217,10 @@ class Tasks:
                 f'task-event=supervisor-shutdown-requested, '
                 f'reason={self.supervisor.shutdown_reason}'
             )
-            self._graceful_shutdown(self.supervisor.shutdown_reason)
+            self._graceful_shutdown(
+                self.supervisor.shutdown_reason,
+                send_now=self.supervisor.shutdown_send_notification,
+            )
             return
 
         # Check for unrecoverable failure from forked tasks (cross-process via Redis)
@@ -312,24 +305,29 @@ class Tasks:
         for task in self.all():
             task.task_settings.paused = True
 
-    def _graceful_shutdown(self, reason: str) -> None:
+    def _graceful_shutdown(self, reason: str, send_now: bool = True) -> None:
         """Perform graceful shutdown: pause tasks, kill running, then exit.
 
-        Tier 1 notification: always sent, never filtered.
+        Tier 1 notification: never filtered by notification_types.
 
         Args:
             reason: Human-readable reason for shutdown.
+            send_now: False records the notification in the DB without sending it.
         """
         self.log.error(f'task-event=graceful-shutdown-initiated, reason={reason}')
 
-        # Send shutdown notification immediately (always sent, not user-configurable)
+        # Send (or only record) the shutdown notification before killing tasks.
+        # A failed notify must not skip the exit below.
         if self.notifications_enabled:
             notification_config = NOTIFICATION_BY_CATEGORY['app_shutdown']
-            self.notification_helper.notify(
-                notification_config,
-                send_now=True,
-                reason=reason[:80],
-            )
+            try:
+                self.notification_helper.notify(
+                    notification_config,
+                    send_now=send_now,
+                    reason=reason[:80],
+                )
+            except Exception:
+                self.log.exception('task-event=shutdown-notification-failed')
 
         self.pause_all()
         self.kill_all()

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { alertCircle, IconRegistry } from '@tc-eng/component-library';
+import { alertCircle, IconRegistry } from '@intg/component-library';
 
 @Component({
     selector: 'app-error-message',

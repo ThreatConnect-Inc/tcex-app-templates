@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ErrorHandler, Injectable } from '@angular/core';
 
-import { AlertToastMessage } from '@tc-eng/component-library';
+import { AlertToastMessage } from '@intg/component-library';
 
 import { AlertMessageService } from '../service/alert-message-service/alert-message.service';
 

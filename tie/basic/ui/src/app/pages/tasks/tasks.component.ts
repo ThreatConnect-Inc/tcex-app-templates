@@ -3,8 +3,8 @@ import { BehaviorSubject, interval, map, merge, mergeMap, tap } from 'rxjs';
 import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
-import { NestedMenuItem } from '@tc-eng/component-library';
-import { FeatureVersion } from '@tc-eng/component-library/utils/featureFlags';
+import { NestedMenuItem } from '@intg/component-library';
+import { FeatureVersion } from '@intg/component-library/utils/featureFlags';
 import { NxTable } from 'src/app/modules/nx-utils/nx-table';
 import { MetricsService } from 'src/app/service/metrics-service/metrics.service';
 import { TaskService } from 'src/app/service/tasks-service/tasks.service';

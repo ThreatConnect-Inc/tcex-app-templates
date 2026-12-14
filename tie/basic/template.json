@@ -4,6 +4,18 @@
   "name": "TCV App Template",
   "releases": [
     {
+      "date": "2026-10-30",
+      "notes": [
+        "The cleaner can now be extended: core/task/cleaner.py is replaced by core/task/cleaner_abc.py (CleanerABC). Each stored model is registered with register_model(model, function), and remove_older_than, remove_over_count and remove_orphans cover the common rules. An app registers its own models in the optional task/cleaner.py.",
+        "Apps that customised core/task/cleaner.py must move that logic into task/cleaner.py, because core/task/cleaner.py is no longer used.",
+        "Fixed: notifications older than 30 days were never removed, because the cleanup raised an error on every run. On the first run after updating, the backlog of older notifications is removed.",
+        "Fixed: a job's batch error index is now removed whenever its job is gone, not only when the cleaner removed the job itself.",
+        "Cleaner error logs now read failure=failed-cleaning-model, model=<Name>.",
+        "Optional app files imported by core/app/enums.py now fall back only when the file is missing. An import error inside one is raised at startup instead of being silently ignored."
+      ],
+      "version": "1.0.3"
+    },
+    {
       "date": "2026-08-24",
       "notes": [
         "Added a Settings page and a first-run onboarding stepper.",
@@ -27,5 +39,5 @@
       "version": "1.0.0"
     }
   ],
-  "version": "1.0.2"
+  "version": "1.0.3"
 }

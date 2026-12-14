@@ -1,4 +1,4 @@
-import { AlertType } from '@tc-eng/component-library';
+import { AlertType } from '@intg/component-library';
 
 export interface IAlertMessage {
     alertIcon?: AlertType;

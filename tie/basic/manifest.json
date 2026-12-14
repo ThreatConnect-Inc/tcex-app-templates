@@ -144,9 +144,9 @@
     "template_path": "tie/basic/core/api/endpoint/tcve/batch_error_collection.py"
   },
   "core/api/endpoint/tcve/config_resource.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
+    "last_commit": "be93d8248b3b9c8489b45814b2a59f378cd9129b",
     "managed": false,
-    "sha256": "64e2442dc018da99f0b49664a353dc12010aa5eb1ae11416172a87d45adeb115",
+    "sha256": "636692a74f0987c77cb1306eed61a4db86ca79f58d0a96f63f94d824570f60f9",
     "template_path": "tie/basic/core/api/endpoint/tcve/config_resource.py"
   },
   "core/api/endpoint/tcve/job_request_collection.py": {
@@ -174,9 +174,9 @@
     "template_path": "tie/basic/core/api/endpoint/tcve/tc_info_resource.py"
   },
   "core/api/endpoint/tcve/test_config_resource.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
+    "last_commit": "be93d8248b3b9c8489b45814b2a59f378cd9129b",
     "managed": false,
-    "sha256": "0157abac0e13e878baba9083a4225d25930c8c6a42c990dd6e62e961279df533",
+    "sha256": "afb4affed6d20bf0b7d4f267cbacd44f148a59608ae3a35e99f14d609fdd4f52",
     "template_path": "tie/basic/core/api/endpoint/tcve/test_config_resource.py"
   },
   "core/api/endpoint/tcvf/__init__.py": {
@@ -677,18 +677,6 @@
     "sha256": "ebf02831f643619244cec5b2e3147eb120d2c0cea89d5885c016de36b27263e7",
     "template_path": "tie/basic/core/model/settings_revision_model.py"
   },
-  "core/model/tcve/__init__.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
-    "managed": false,
-    "sha256": "11aa672bc7ff16f785a60256b7fe43b15bdd0d8286998cfddbefd1250b4b5899",
-    "template_path": "tie/basic/core/model/tcve/__init__.py"
-  },
-  "core/model/tcve/tql_config_model.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
-    "managed": false,
-    "sha256": "eadcdf37a25b9d54f81f3f6729e5dd7aca30e7a951bdc60738820066fea2b78a",
-    "template_path": "tie/basic/core/model/tcve/tql_config_model.py"
-  },
   "core/model/tcvf/__init__.py": {
     "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
     "managed": false,
@@ -924,15 +912,15 @@
     "template_path": "tie/basic/core/service/tcve/__init__.py"
   },
   "core/service/tcve/preview_tql_config.py": {
-    "last_commit": "ec0dd3d1d5e3f9a71c9f4c65e5db7e7c92798a9a",
+    "last_commit": "be93d8248b3b9c8489b45814b2a59f378cd9129b",
     "managed": false,
-    "sha256": "de1f9f91db7dd5c75432c5247abea325c845e213ed15bb9194bcec7cb730a174",
+    "sha256": "a783b076983058bbcf20683a3d319ad227d3859c4a4ea7cb09cb59c2ef37ab74",
     "template_path": "tie/basic/core/service/tcve/preview_tql_config.py"
   },
   "core/service/tcve/tql_builder.py": {
-    "last_commit": "783673754e5c52d61995527061583d21ffcf9ccf",
+    "last_commit": "be93d8248b3b9c8489b45814b2a59f378cd9129b",
     "managed": false,
-    "sha256": "2abb4b66db88a2d1f7544d4f202be79913877a228e6803230089cfb64625c61f",
+    "sha256": "2b787bb383687b35233cb67f52fb506c8cc84eea5145a3a7ba2f557a5eb8bf12",
     "template_path": "tie/basic/core/service/tcve/tql_builder.py"
   },
   "core/service/tcve/tql_iterator_service.py": {
@@ -1126,6 +1114,12 @@
     "managed": false,
     "sha256": "e7a7adac15c05287a872017c7408870384c02667ff8bf6f5cd41ab6f09ceea9e",
     "template_path": "tie/basic/model/settings_model.py"
+  },
+  "model/tql_config_model.py": {
+    "last_commit": "be93d8248b3b9c8489b45814b2a59f378cd9129b",
+    "managed": false,
+    "sha256": "9d4ded873f414faa61ff168d972442ebe3c2458dc81a6cf529f31a6ab815bc18",
+    "template_path": "tie/basic/model/tql_config_model.py"
   },
   "more/__init__.py": {
     "last_commit": "ecf4428a4cddbe903fcc7b9da35a02fce3bfd6ab",
